@@ -97,6 +97,14 @@ published wrist data for assaults was found):
   PIN, a wrong PIN or the duress PIN sends it with SMS + GPS.
 - *Heart rate*: confirmation only (it rises too slowly to start an alarm); the alert reports it.
 
+**Planned for Gate 1 Stage B (16 Dec 2026), not yet measured or in the digital twin:**
+- *Metal check*: a small inductive sensor (TI LDC1612) that tells a metal pole or table from a hand.
+  It only cancels a wrist hold against metal; it never starts a prompt.
+- *50 Hz hum clue*: a sudden change in the mains hum her body picks up indoors, as one more clue for
+  the fused rules (never a trigger; useless outdoors). No extra part.
+
+See `docs/technical/metal_check_and_hum.md`.
+
 **Honest status:** this is a simulation study. Every value comes from a published paper or from
 geometry, and the remaining estimates are marked. The next stage, **Gate 1**, is a
 battery-powered prototype whose measurements replace those estimates before any number is

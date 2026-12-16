@@ -25,6 +25,8 @@ Folders (since 7 Nov 2026): `simulation/` all Python, writing to `results/` (`da
 - `simulation/second_ground.py` (7 Nov 2026): a second receiver with its own floating ground (clasp, pendant, anklet) sees touches
   anywhere whatever the charge, but needs C_K0 (ground-to-ground coupling) below ~0.01 pF and responds to railings and sitting
   as much as to a person (fig20–21, `docs/technical/second_ground.md`, explorer question 6). A clue for fusion, not in rule F2 yet.
+- Planned, not modelled (16 Dec 2026): an inductive metal check (TI LDC1612, cancels wrist holds against metal only) and a 50 Hz
+  hum-shift clue from the static channel; Gate 1 Stage B items B7/B8, tests E13/E14. `docs/technical/metal_check_and_hum.md`. Not in rule F2.
 - `demo/` is the digital-twin demo for the hackathon: `sensor.js` (model + drift + noise), `firmware.js` (`simulation/event_stream.py` pipeline + PIN
   state machine; it is the logic of the flagship's nRF5340 safety core), built by `tools/build_demo.py`; `node demo/check_demo.js` checks it
   headless against the study's rates and `node demo/test_firmware.js` tests the Guard Mode rules.
