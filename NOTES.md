@@ -3,14 +3,16 @@
 SparshaGuard is a touch-sensing women's safety smartwatch (team: Bhajanth V, Sukruth A Chinnur, RV University).
 Once Guard Mode is on, another person's sustained touch (~2 s) starts a 15 s PIN countdown; no PIN or a wrong PIN
 sends SMS + GPS, calls 112 and records audio; a duress PIN fakes a cancel and alerts silently; strap removal alerts at once.
-This repo is a simulation study (no hardware yet). The next stage, "Gate 1", is a battery-powered prototype that calibrates the model.
+This repo holds the simulation study (no hardware yet) and the project website. The final plan (18 Dec 2026) is the Gate 1 bench prototype:
+`docs/final/` (idea proposal and wiring diagram); the build itself lives in the Gate 1 repository. The front page (`index.html`) presents
+that plan; anything the final plan does not use goes in `preliminary-brainstorming/`.
 
 ## Layout
 
 Folders (since 7 Nov 2026): `simulation/` all Python, writing to `results/` (`data/`, `figures/`, `classifier/`) via
 `simulation/paths.py`, so scripts run from any folder; `demo/` and `explorer/` the two web pages (their URLs must not move;
-`index.html` and `.nojekyll` stay at the root for GitHub Pages); `docs/technical/`, `docs/sources/`, `docs/pitch/<event>/`;
-`media/` videos and screenshots; `tools/` build and check scripts; `archive/` old versions. Each folder has a README.
+`index.html` and `.nojekyll` stay at the root for GitHub Pages; `assets/figures/` holds the proposal's figures for it); `docs/final/`,
+`docs/technical/`, `docs/sources/`; `tools/` build and check scripts; `preliminary-brainstorming/` decks, videos and old versions. Each folder has a README.
 
 - `simulation/sg_model.py` is the lumped electrical model (Touché-style swept-frequency sensing, 200 points from 1 kHz to 3.48 MHz, floating watch ground).
   Every parameter is tagged with its source: [S#] = paper, [G] = geometry, [E] = estimate, [E, settled] = estimate shown not to change any result.
@@ -39,11 +41,10 @@ Folders (since 7 Nov 2026): `simulation/` all Python, writing to `results/` (`da
 - Architecture: the ANVAYA 2k26 flagship design (nRF5340 safety core + STM32U5 app processor, 4G VoLTE + GNSS) is the reference;
   the ESP32 remains only the Gate 1 bench controller and the "current front end" baseline. See `docs/technical/design_notes.md`.
 - Numbers: `python tools/check_consistency.py` builds `results/data/headline_numbers.json` from the results and fails if any file quotes a
-  stale number; `python tools/update_bih_deck.py` writes them into the BIH deck. Run both after any re-run. History of the
+  stale number. Run it after any re-run. History of the
   6 Nov 2026 pass: `docs/technical/consistency_pass_2026-11-06.md`.
 - `docs/sources/parameter_sources.md` lists every value and its source; `docs/sources/SparshaGuard_paper_values.xlsx` is the paper-values workbook
   (built by `tools/build_paper_values_xlsx.py` from the lists in `tools/build_sources_xlsx.py`).
-- `media/videos/` holds the narrated explainer (its source code lives outside this repo) and the 2-minute video.
 - The big dataset CSVs are git-ignored; `python simulation/rebuild_csv.py` recreates `results/data/sparshaguard_synthetic_v0_3.csv` from the `.npz`.
 
 ## How the team wants this work done

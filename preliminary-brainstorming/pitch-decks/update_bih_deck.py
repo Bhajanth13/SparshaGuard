@@ -12,8 +12,8 @@ from pathlib import Path
 
 from pptx import Presentation
 
-ROOT = Path(__file__).resolve().parent.parent
-DECK = ROOT / "docs/pitch/bih2026/SparshaGuard_BIH2026.pptx"
+ROOT = Path(__file__).resolve().parent.parent.parent
+DECK = ROOT / "preliminary-brainstorming/pitch-decks/bih2026/SparshaGuard_BIH2026.pptx"
 H = json.loads((ROOT / "results/data/headline_numbers.json").read_text())
 D = H["demo_F2_10V"]
 N = H["sources_logged"]

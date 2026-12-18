@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <title>SparshaGuard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SparshaGuard: a touch-sensing safety smartwatch. Try the digital twin and the physics explorer.">
+<meta name="description" content="SparshaGuard: a women's-safety watch that raises the alarm on a stranger's touch. Gate 1 bench prototype, idea proposal of 18 December 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -27,67 +27,424 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 48px 16px 32px; }
+a { color: var(--touch); }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 48px 16px 32px; }
 .eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 h1 { font-family: var(--f-display); font-stretch: 85%; font-weight: 800; font-size: clamp(40px, 8vw, 64px); line-height: 1; margin: 0 0 14px; letter-spacing: -0.01em; }
-h1 span { color: var(--touch); }
-.lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--ink2); max-width: 680px; margin: 0 0 36px; }
+h1 span, .brand span { color: var(--touch); }
+.lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--ink2); max-width: 720px; margin: 0 0 22px; }
+.status { display: inline-block; font-family: var(--f-mono); font-size: 13px; border: 1px solid var(--touch); color: var(--touch); background: var(--touch-soft); border-radius: 12px; padding: 5px 12px; margin: 0 0 22px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 10px 16px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.btn.primary { background: var(--touch); border-color: var(--touch); color: #fff; }
+.btn:hover { border-color: var(--touch); }
+nav.toc { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--line); }
+nav.toc ul { list-style: none; margin: 0 auto; padding: 10px 16px; max-width: 1020px; display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 14px; }
+nav.toc a { color: var(--ink2); text-decoration: none; white-space: nowrap; }
+@media (max-width: 720px) { nav.toc ul { flex-wrap: nowrap; overflow-x: auto; } }
+nav.toc a:hover { color: var(--touch); }
+section { padding: 34px 0 6px; border-top: 1px solid var(--line); margin-top: 34px; }
+h2 { font-family: var(--f-display); font-stretch: 90%; font-weight: 800; font-size: clamp(26px, 4vw, 34px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-stretch: 95%; font-weight: 700; font-size: 20px; margin: 22px 0 8px; }
+p { max-width: 760px; }
+.muted { color: var(--muted); font-size: 14px; }
+ul.plain { padding-left: 20px; max-width: 780px; }
+ul.plain li { margin: 4px 0; }
+.tbl { overflow-x: auto; margin: 12px 0 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+caption { text-align: left; font-weight: 600; padding: 10px 12px 4px; color: var(--ink2); font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-top: 1px solid var(--line); }
+th { font-weight: 600; color: var(--ink2); background: var(--touch-soft); }
+td.n, th.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+.box h3 { margin-top: 0; }
+figure { margin: 16px 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 13.5px; color: #4a5866; padding: 8px 4px 2px; }
+details.figs summary { cursor: pointer; font-weight: 600; margin: 10px 0; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 720px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .card { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; color: inherit; text-decoration: none; }
 .card:hover { border-color: var(--touch); }
-.card h2 { font-family: var(--f-display); font-stretch: 90%; font-weight: 800; font-size: 26px; margin: 0; }
+.card h3 { margin: 0; font-size: 24px; }
 .card p { margin: 0; color: var(--ink2); }
-.card ul { margin: 0; padding-left: 18px; color: var(--ink2); font-size: 14.5px; }
 .go { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--touch); }
 .go::after { content: " →"; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 28px 0 0; }
-@media (max-width: 720px) { .facts { grid-template-columns: minmax(0, 1fr); } }
-.fact { border-top: 2px solid var(--line); padding-top: 10px; }
-.fact b { display: block; font-family: var(--f-display); font-stretch: 85%; font-weight: 800; font-size: 30px; }
-.fact span { font-size: 14px; color: var(--ink2); }
-footer { margin-top: 40px; font-size: 13.5px; color: var(--muted); }
+.refs { font-size: 13.5px; color: var(--ink2); padding-left: 0; list-style: none; }
+.refs li { margin: 6px 0; padding-left: 36px; text-indent: -36px; }
+footer { margin-top: 40px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
 footer a { color: inherit; }
 </style>
 
 <div class="wrap">
-  <p class="eyebrow">Team Sparsha · RV University · simulation study</p>
+  <p class="eyebrow">Bhajanth V · Sukruth A Chinnur · B.Tech CSE · RV University, Mysuru</p>
   <h1>Sparsha<span>Guard</span></h1>
-  <p class="lede">A safety smartwatch where a stranger's touch raises the alarm. Once Guard Mode is on, another person's grab starts a 15-second PIN countdown; no PIN sends her location to her contacts and calls 112.</p>
+  <p class="lede">A women's-safety watch that raises the alarm on a stranger's touch. In Guard Mode the watch looks for another person's touch, a struggle, signs of fear, a scream and her spoken code word, and asks for her PIN within 15 seconds. A wrong PIN, no PIN or a duress PIN raises the alert.</p>
+  <p class="status">Gate 1 bench prototype · idea proposal, 18 December 2026 · nothing built or measured yet</p>
+  <div class="btns">
+    <a class="btn primary" href="docs/final/SparshaGuard_Gate1_Idea_Proposal.docx">Read the proposal (Word)</a>
+    <a class="btn" href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf">Complete wiring diagram (PDF)</a>
+    <a class="btn" href="#before-hardware">Simulation and digital twin</a>
+  </div>
+</div>
 
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#guard-mode">Guard Mode</a></li>
+    <li><a href="#sensing">Ten parameters</a></li>
+    <li><a href="#logic">Decision logic</a></li>
+    <li><a href="#prototype">Bench prototype</a></li>
+    <li><a href="#build">Build plan</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#cost">Cost</a></li>
+    <li><a href="#status">Status</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#before-hardware">Simulation</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+</nav>
+
+<main class="wrap" style="padding-top: 0">
+
+<section id="problem" style="border-top: 0; margin-top: 0">
+  <h2>The problem, and the gap</h2>
+  <p>India registered 4,48,211 crimes against women in 2023, up from 4,45,256 in 2022, according to the National Crime Records Bureau's report <i>Crime in India 2023</i> as reported by the Press Trust of India [1]. That is about 51 cases every hour. Of these, 83,891 cases (about 18.7 %) were assaults on women with intent to outrage their modesty, the category that covers grabbing and unwanted touch [1].</p>
+  <p>SOS apps, panic buttons and SOS smartwatches all wait for the victim to act. During a grab there may be no time, her hands may be held, and she may freeze: in a clinical study of women who had been sexually assaulted, 70 % reported significant tonic immobility, an involuntary freezing response [2]. SparshaGuard turns the default around: the touch itself raises the alarm. Her own hand, a table, a metal pole, a phone or a brush in a crowd must not start it.</p>
+</section>
+
+<section id="guard-mode">
+  <h2>Guard Mode, as she sees it</h2>
+  <p>On an ordinary day the device is a normal watch. When she feels unsafe, for example on a late commute, she switches on Guard Mode. From then on:</p>
+  <ul class="plain">
+    <li>A sign of attack makes the watch vibrate and ask for her PIN within 15 seconds.</li>
+    <li>Her correct PIN cancels the prompt. A wrong PIN, or no PIN within 15 seconds, raises the alert.</li>
+    <li>A duress PIN shows “Cancelled” on the screen but raises the alert silently, for when she is forced to cancel.</li>
+    <li>If the watch is ripped off or its strap is cut while Guard Mode is on, the alert is raised at once, with no PIN window. She switches Guard Mode off with her PIN before taking the watch off normally.</li>
+    <li>In the finished watch the alert sends her live location to her chosen contacts, calls 112 and records audio. On the Gate 1 bench rig no call or message is sent: the alert is logged as an event and sounds a buzzer.</li>
+  </ul>
+  <h3>How a watch can feel a stranger's touch</h3>
+  <div class="grid2">
+    <div class="box">
+      <h3>Swept-frequency (Touché) channel</h3>
+      <p>A small signal is swept over 200 frequencies from 1 kHz to 3.48 MHz through an LC tank connected to a stainless-steel electrode (E1) under the watch [12]–[14]. A hand held on the wrist or band adds a return path and shifts and damps the resonance. A score above 0.30 % of full scale held for 2 s is a wrist hold.</p>
+    </div>
+    <div class="box">
+      <h3>Body-charge (static) channel</h3>
+      <p>Every person carries a few volts of static potential, and another person's differs from hers. When their skin touches hers, her potential steps within a fraction of a second. A femtoampere-input amplifier (LMP7721) sees that step through the same electrode. Her own hand cannot make it, because it is the same body [15]–[18].</p>
+    </div>
+  </div>
+  <p>A sweep hold with a body-charge step within 4 s before it is “fused”: evidence of another person at the wrist. Connecting both channels at once does not work, because the sweep tank shorts the static signal, so a reed relay with under 0.2 pF open capacitance connects the sweep only during the sweep, and the two channels share each 250 ms frame.</p>
+</section>
+
+<section id="sensing">
+  <h2>The ten sensing parameters</h2>
+  <p>Apart from the two touch channels, every sensor is planned and not yet measured; its thresholds are starting values from the simulation or a datasheet until its own test sets them.</p>
+  <div class="tbl"><table>
+    <caption>Table 2 of the proposal: the ten sensing parameters of the Gate 1 prototype</caption>
+    <tr><th class="n">#</th><th>Parameter</th><th>Sensor / part</th><th>Where</th><th>What it detects</th><th>Role in the decision</th><th class="n">Test</th></tr>
+    <tr><td class="n">1</td><td>Skin-impedance sweep</td><td>AD9833, OPA2365, LC tank, reed relay</td><td>E1 steel electrode, pod underside</td><td>A hand held on the wrist or band shifts the resonance curve</td><td>Wrist path, together with a body-charge step</td><td class="n">E1–E10</td></tr>
+    <tr><td class="n">2</td><td>Body charge</td><td>LMP7721 follower [19], ADS1115</td><td>Same electrode E1</td><td>A sudden charge step when another person touches her anywhere</td><td>Strong contact clue</td><td class="n">E1–E12</td></tr>
+    <tr><td class="n">3</td><td>50 Hz hum shift</td><td>Software on the static signal [20]</td><td>Same electrode E1</td><td>A change in the mains hum her body picks up indoors</td><td>Weak contact clue; useless outdoors</td><td class="n">E14</td></tr>
+    <tr><td class="n">4</td><td>Metal check</td><td>Grove LDC1612 inductive sensor and coil</td><td>Pod lid</td><td>A metal pole, railing or table against the band, as opposed to a hand</td><td>Veto only: cancels wrist evidence</td><td class="n">E13</td></tr>
+    <tr><td class="n">5</td><td>Motion</td><td>BMI270 6-axis IMU</td><td>Inside the pod</td><td>Pulling, shoving, dragging; running; her own arm moving</td><td>Struggle prompts alone; running makes any touch prompt</td><td class="n">E17</td></tr>
+    <tr><td class="n">6</td><td>Heart rate</td><td>MAX30102 red + IR pulse sensor</td><td>Strap, thumb side</td><td>A sudden rise while she is not exercising [21], [22]</td><td>Strong body clue; ignored during exercise</td><td class="n">E20</td></tr>
+    <tr><td class="n">7</td><td>Skin response (EDA)</td><td>Two steel pads, MCP6002 amplifier, ADS1115</td><td>Pads under the pod; amplifier in the box</td><td>The sweat rise that follows fear or a startle [23], [24]</td><td>Strong body clue; with a body-charge step, prompts alone</td><td class="n">E18</td></tr>
+    <tr><td class="n">8</td><td>Sound</td><td>INMP441 I2S microphone</td><td>Forearm holder</td><td>A scream [25]; a code word she chooses</td><td>Scream: strong clue. Code word: prompts alone</td><td class="n">E21</td></tr>
+    <tr><td class="n">9</td><td>Radar presence</td><td>SparkFun XM125 (Acconeer A121, 60 GHz)</td><td>Forearm holder, facing out like the watch face</td><td>Someone within about 10–30 cm, and whether it breathes like a person</td><td>Weak “near” clue; never alone</td><td class="n">E15</td></tr>
+    <tr><td class="n">10</td><td>Strap and wrist contact</td><td>Wire loop through both straps via press studs; sweep off-wrist check</td><td>Both straps; electrode E1</td><td>The strap opened or cut, or the electrode losing her skin</td><td>Rip-off: alert at once in Guard Mode</td><td class="n">E16</td></tr>
+  </table></div>
+  <p>A further check uses no new sensor: the transmit check holds the sweep at 100 kHz for a few milliseconds each frame and watches the current through the series resistor. The current jumps when her own hand covers the watch, which separates her own hand from a stranger's (test E19) [26], [27]. Its role is an own-hand veto.</p>
+</section>
+
+<section id="logic">
+  <h2>Detection and decision logic</h2>
+  <p>The logic runs once per 250 ms frame in the rig firmware module <code>guard.cpp</code>. Its outcome is either nothing, a PIN prompt, or an immediate alert.</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Signs that ask for the PIN on their own</h3>
+      <ul class="plain">
+        <li><b>Wrist path:</b> a sweep hold with a body-charge step, unless the metal check reports metal against the band now or within the last 1 s.</li>
+        <li><b>Anywhere path:</b> a body-charge step with agitation seen by the IMU.</li>
+        <li><b>Skin-response path:</b> a body-charge step followed by a skin-response rise 0.8–4.5 s later; this catches a grab in which she freezes [28]–[31].</li>
+        <li><b>Struggle:</b> the IMU's struggle pattern [32] (starting rule: 5 or more irregular jerks above 2 g within 4 s with the wrist turning faster than 400 °/s), ignored for 10 s after she cancels a prompt.</li>
+        <li><b>Touch while running:</b> a body-charge step while she runs or within 10 s after. Running alone is not a sign.</li>
+        <li><b>Code word:</b> her chosen spoken word.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Two clues from different groups (2 of N)</h3>
+      <p>Weaker evidence must agree: the prompt starts when clues from two different groups arrive within a 5 s window and at least one of them is strong. Two weak clues, the hum shift and the radar, never prompt together.</p>
+      <div class="tbl"><table>
+        <tr><th>Group</th><th>Clue</th><th>Strength</th></tr>
+        <tr><td>Contact</td><td>Body-charge step</td><td>Strong</td></tr>
+        <tr><td>Contact</td><td>50 Hz hum shift (indoors only)</td><td>Weak</td></tr>
+        <tr><td>Body</td><td>Skin-response rise</td><td>Strong</td></tr>
+        <tr><td>Body</td><td>Heart-rate jump (ignored during and 10 s after steady exercise)</td><td>Strong</td></tr>
+        <tr><td>Sound</td><td>Scream</td><td>Strong</td></tr>
+        <tr><td>Near</td><td>Radar: someone within reach</td><td>Weak</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <h3>Vetoes and hold-off times</h3>
+  <ul class="plain">
+    <li>The metal check cancels only wrist evidence, and for 1 s after metal is seen. It never cancels a body-charge step elsewhere, a scream or a rip-off, and it never starts a prompt.</li>
+    <li>After she cancels any prompt with her real PIN, the struggle sign is ignored for 10 s, and the clues seen so far are forgotten.</li>
+    <li>All window lengths (5 s pairing, 15 s PIN, 10 s holds, 1 s metal hold) are first values that test E22 re-tunes. Every sensor threshold is set by that sensor's own test.</li>
+  </ul>
+  <div class="tbl"><table>
+    <caption>Table 4 of the proposal: outcomes of the PIN prompt and the rip-off rule</caption>
+    <tr><th>Situation</th><th>Result</th></tr>
+    <tr><td>Correct PIN within 15 s</td><td>Prompt cancelled; the clues seen so far are forgotten</td></tr>
+    <tr><td>Wrong PIN, or no PIN within 15 s</td><td>Alert</td></tr>
+    <tr><td>Duress PIN</td><td>Screen shows “Cancelled”; silent alert; no further prompts</td></tr>
+    <tr><td>Trying to switch Guard Mode off during a prompt</td><td>Not allowed</td></tr>
+    <tr><td>Wrong PIN on the switch-off screen</td><td>Starts a prompt</td></tr>
+    <tr><td>Duress PIN on the switch-off screen</td><td>Appears to switch off; silent alert; guarding continues</td></tr>
+    <tr><td>Strap loop opens or the sweep sees the watch leave the wrist, in Guard Mode</td><td>Alert at once, in any state, including during a prompt and after a duress PIN</td></tr>
+    <tr><td>Ending an alert</td><td>Only her real PIN ends it (Guard Mode then goes off)</td></tr>
+  </table></div>
+  <details class="figs">
+    <summary>Show the flowcharts (Figures 1 to 3 of the proposal)</summary>
+    <figure><img src="assets/figures/fig01_flow_frame.png" alt="Flowchart of the checks at the start of every 250 ms frame" loading="lazy"><figcaption>Figure 1. Checks made at the start of every 250 ms frame (Algorithm 1, lines 2 to 14).</figcaption></figure>
+    <figure><img src="assets/figures/fig02_flow_prompt_paths.png" alt="Flowchart of the paths that start the 15 s PIN prompt" loading="lazy"><figcaption>Figure 2. The paths that start the 15 s PIN prompt, in the order the firmware checks them (Algorithm 1, lines 15 to 24).</figcaption></figure>
+    <figure><img src="assets/figures/fig03_flow_pin.png" alt="Flowchart of a PIN typed during the prompt and on the switch-off screen" loading="lazy"><figcaption>Figure 3. A PIN typed (a) during the prompt and (b) on the switch-off screen (Algorithm 1, lines 26 to 35).</figcaption></figure>
+  </details>
+  <p class="muted">The decision logic is written and tested on a PC: its 43 checks pass (re-run on 18 December 2026), together with 29 checks of the touch-core detectors. It is not yet called from the rig's main firmware, and none of its thresholds has been measured.</p>
+</section>
+
+<section id="prototype">
+  <h2>Gate 1: the bench prototype</h2>
+  <p>A battery-powered bench prototype: a table box holding an ESP32 and the measurement electronics, wired to a light 3D-printed wrist band. Everything sits in the box except what has to touch her wrist or look out from it. A table-top rig is cheap to change, easy to probe with an oscilloscope and safe to wear. It runs from its own battery while worn and logs over Wi-Fi, because a USB cable would tie the rig to mains earth and change the physics being measured.</p>
+  <div class="tbl"><table>
+    <caption>Table 5 of the proposal: placement of the prototype's parts</caption>
+    <tr><th>Location</th><th>Parts</th></tr>
+    <tr><td>Pod underside (on the skin)</td><td>E1 steel electrode 18 × 18 mm; two skin-response pads 6 × 18 mm either side of it</td></tr>
+    <tr><td>Inside the pod</td><td>Ground plane, driven shield, Kapton insulation; the BMI270 IMU board lying flat</td></tr>
+    <tr><td>Pod lid</td><td>Grove LDC1612 metal-check board with its coil</td></tr>
+    <tr><td>Strap, thumb side, 25–30 mm from the pod</td><td>MAX30102 heart-rate board in a small printed clip, window against the skin</td></tr>
+    <tr><td>Both straps</td><td>E2 copper electrode on the outside; the strap-loop wire inside, closing through two press studs</td></tr>
+    <tr><td>Forearm holder, 3–6 cm above the pod</td><td>XM125 radar facing out like the watch face; INMP441 microphone beside it</td></tr>
+    <tr><td>Table box</td><td>ESP32, batteries and regulators, sweep chain, reed relay, LMP7721 amplifier, two ADS1115 converters, level shifter, skin-response amplifier, band-bus pull-ups, strap-loop filter, buzzer</td></tr>
+  </table></div>
+  <figure><img src="assets/figures/fig04_where_parts_sit.png" alt="Where the parts sit: the table box, the cables, the pod, the band and the forearm holder" loading="lazy"><figcaption>Figure 4. Where the parts sit. The table box holds the controller and the circuit groups; five cables run from its jacks J1 + J3, J4, J5, J6 and J7 to the pod, the band, the band hub and the forearm holder.</figcaption></figure>
+  <h3>Controller, buses and timing</h3>
+  <p>A single classic ESP32 DevKitC (WROOM-32) runs the whole build. No address appears twice on any bus.</p>
+  <div class="grid2">
+    <div class="tbl"><table>
+      <caption>Buses and devices</caption>
+      <tr><th>Bus</th><th>Devices (address)</th></tr>
+      <tr><td>Box I2C (GPIO21/22, via level shifter), 400 kHz</td><td>ADS1115 static channel (0x48); ADS1115 skin response (0x49)</td></tr>
+      <tr><td>Band bus Wire1 (GPIO32/33, 3.3 V, 1–1.5 m cable), 100 kHz</td><td>LDC1612 (0x2B); radar (0x52); MAX30102 (0x57); BMI270 (0x68)</td></tr>
+      <tr><td>I2S0 (GPIO14/13/4), 1.024 MHz bit clock</td><td>INMP441 microphone, 16 kHz samples</td></tr>
+      <tr><td>SPI (GPIO18/23/5), 8 MHz</td><td>AD9833 signal generator</td></tr>
+      <tr><td>GPIO27 (interrupt)</td><td>Strap loop, 20 ms debounce</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <caption>The 250 ms measurement frame</caption>
+      <tr><th>Phase</th><th class="n">Time</th></tr>
+      <tr><td>Close relay and wait</td><td class="n">3 ms</td></tr>
+      <tr><td>Sweep, 200 points</td><td class="n">about 36 ms</td></tr>
+      <tr><td>Signal generator off, tank rings down</td><td class="n">1 ms</td></tr>
+      <tr><td>Open relay</td><td class="n">3 ms</td></tr>
+      <tr><td>Ignore the static channel (charge injection)</td><td class="n">5 ms</td></tr>
+      <tr><td>Static channel valid; band-bus sensors read here</td><td class="n">about 200 ms</td></tr>
+    </table></div>
+  </div>
+  <p class="muted">The static channel is therefore blind for about 20 % of each frame by this budget; test E6 measures how often a touch lands in that stretch. The estimated band-bus cable capacitance with four boards is about 350 pF, under the 400 pF I2C limit but close to it; 50 kHz is the fallback.</p>
+  <h3>Wiring</h3>
+  <p>The wiring drawings show the real modules and boards, laid out freely, with each wire running from pin to pin in its own colour; they are not drawn on perfboard or a breadboard. The KiCad project (revision C) holds the matching schematic: 84 parts and 62 nets. It is not a routed printed circuit board.</p>
+  <figure><a href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf"><img src="assets/figures/wiring_sheet_preview.jpg" alt="Preview of the complete wiring diagram on one sheet" loading="lazy"></a><figcaption>The complete wiring diagram on one sheet (open the <a href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf">PDF</a> to zoom in).</figcaption></figure>
+  <details class="figs">
+    <summary>Show each wiring group (Figures 5 to 13 of the proposal)</summary>
+    <figure><img src="assets/figures/fig05_power.png" alt="Power wiring" loading="lazy"><figcaption>Figure 5. Power. Two 18650 cells with a protection board feed J2, SW1 and the 0.5 A fuse F1. U2 (AMS1117-5.0) makes DV5 for the ESP32 and the drivers; U1 makes AV5 for the analogue parts. R23 100 kΩ and R24 22 kΩ divide the battery voltage for GPIO35.</figcaption></figure>
+    <figure><img src="assets/figures/fig06_relay_buzzer.png" alt="Relay and buzzer drivers wiring" loading="lazy"><figcaption>Figure 6. Relay and buzzer drivers. GPIO25 and GPIO26 switch the 2N7000 transistors Q1 and Q2 through R14 and R16 (100 Ω), with R15 and R17 (100 kΩ) holding them off at reset; Q1 drives the reed relay K1 coil and Q2 the buzzer BZ1 from DV5.</figcaption></figure>
+    <figure><img src="assets/figures/fig07_sweep_drive.png" alt="Sweep drive wiring" loading="lazy"><figcaption>Figure 7. Sweep drive. The AD9833 signal generator U7 (SPI from the ESP32) feeds the OPA2365 buffer U3, then R18 and the inductor L1 into node S, which K1 connects to the steel electrode E1 through the coax.</figcaption></figure>
+    <figure><img src="assets/figures/fig08_detector_vg.png" alt="Detector and VG wiring" loading="lazy"><figcaption>Figure 8. Detector and VG. The BAT85 diode D1 turns the buffered tank voltage S_BUF into a level that U5B amplifies for GPIO34. U5A with R20, R21, R22 and C20 makes VG, the 2.5 V signal ground.</figcaption></figure>
+    <figure><img src="assets/figures/fig09_static_channel.png" alt="Static channel wiring" loading="lazy"><figcaption>Figure 9. Static (body-charge) channel. E1 reaches the LMP7721 amplifier U4 through J1, R10 and the BAV199 clamp D2. JP1 picks the 10 pF (C12) or 47 pF (C13) feedback capacitor. R11 and C10 pass G_OUT to the converter; R12 and C11 drive the coax braid as the guard.</figcaption></figure>
+    <figure><img src="assets/figures/fig10_converter_shifter.png" alt="Converter and level shifter wiring" loading="lazy"><figcaption>Figure 10. Converter and level shifter. The BSS138 shifter U9 joins the ESP32 (3.3 V, GPIO21 SDA, GPIO22 SCL, GPIO19 data ready) to the ADS1115 converter U6 (5 V, address 0x48), which reads AIN0 against VG through R13 and C14.</figcaption></figure>
+    <figure><img src="assets/figures/fig11_band_bus.png" alt="Band bus wiring" loading="lazy"><figcaption>Figure 11. Band bus. Four sensor boards (BMI270, MAX30102, LDC1612, XM125) plug into the band hub; a 4-core cable of 1 to 1.5 m runs to J4 in the box, with pull-ups R30 and R31 (2.2 kΩ) to 3V3 on GPIO32 and GPIO33.</figcaption></figure>
+    <figure><img src="assets/figures/fig12_mic_strap_loop.png" alt="Microphone and strap loop wiring" loading="lazy"><figcaption>Figure 12. Microphone and strap loop. The INMP441 microphone reaches J5 through a shielded cable; R32 and R33 (100 Ω) sit in its clock lines. The strap loop through the press studs reaches J6 and is read on GPIO27 through R34, R35 and C30.</figcaption></figure>
+    <figure><img src="assets/figures/fig13_skin_response.png" alt="Skin response wiring" loading="lazy"><figcaption>Figure 13. Skin response. The pads beside E1 reach J7 by a twisted pair. U10A holds pad A at 3.0 V through R38; U10B turns the pad current into a voltage with R39 and C31; the second ADS1115 U11 (address 0x49) reads it against VG.</figcaption></figure>
+  </details>
+</section>
+
+<section id="build">
+  <h2>Build plan: fourteen additive steps</h2>
+  <p>The prototype is built one sensor at a time. Every step adds parts, plugs them into a place that is already waiting for them, adds one firmware module, and proves itself with a test. No step re-solders, re-routes, re-prints or rewrites what an earlier step built. The touch core comes first; the costly radar comes last.</p>
+  <div class="tbl"><table>
+    <caption>Table 12 of the proposal: build steps</caption>
+    <tr><th class="n">Step</th><th>Adds</th><th>Proven by</th><th>Go on when</th></tr>
+    <tr><td class="n">S1</td><td>Power and signal ground</td><td>E0 rails</td><td>Rails within 2 %</td></tr>
+    <tr><td class="n">S2</td><td>ESP32, firmware with empty module list, all box-side connectors and passives for later sensors; dummy-load power check</td><td>Status packets; 10 min with dummy load</td><td>Logger shows frames; 3.3 V rail above 3.2 V; regulators not too hot</td></tr>
+    <tr><td class="n">S3</td><td>Body-charge (static) channel</td><td>E1, E2</td><td>Noise floor and return path recorded</td></tr>
+    <tr><td class="n">S4</td><td>Sweep chain, box, final band with IMU, pads, hub, studs and loop fitted; cable bundle laid</td><td>E3–E10, E12 (E11 optional)</td><td>Touch-core checklist complete</td></tr>
+    <tr><td class="n">S5</td><td>Firmware only: IMU module</td><td>Bus edges on the scope; E17</td><td>IMU answers; struggle and running recorded</td></tr>
+    <tr><td class="n">S6</td><td>Skin-response amplifier into its empty places</td><td>Resistor check; E18 with E1 and E5 again</td><td>Readings within 10 %; static channel not loaded</td></tr>
+    <tr><td class="n">S7</td><td>Larger resistor in the spare jumper position; transmit-check module</td><td>E19 (own session)</td><td>Own-hand jump and ratio recorded; jumper back</td></tr>
+    <tr><td class="n">S8</td><td>MAX30102 in its strap clip</td><td>Bus check; E20</td><td>Within 5 bpm of a reference at rest; E1 unchanged</td></tr>
+    <tr><td class="n">S9</td><td>Forearm holder with the microphone</td><td>E21</td><td>Sweep noise unchanged with the microphone on</td></tr>
+    <tr><td class="n">S10</td><td>Metal-check board and coil on the lid</td><td>E1 again; E13</td><td>Metal-vs-hand threshold set; E1 noise within 10 %</td></tr>
+    <tr><td class="n">S11</td><td>Laptop software only: hum analysis</td><td>E14</td><td>Hum shift recorded</td></tr>
+    <tr><td class="n">S12</td><td>Firmware only: strap-loop input</td><td>E16</td><td>Every rip-off alerts within 1 s; no false loop opening in 30 min</td></tr>
+    <tr><td class="n">S13</td><td>Radar in the forearm holder</td><td>Bus check; E15</td><td>Range and person-vs-object results recorded</td></tr>
+    <tr><td class="n">S14</td><td>Firmware only: Guard Mode module wired to all clues</td><td>E22</td><td>Unwanted prompts per hour and time to prompt measured</td></tr>
+  </table></div>
+</section>
+
+<section id="tests">
+  <h2>Tests and when Gate 1 is complete</h2>
+  <p>Every test runs with the rig on battery and USB unplugged, the band snug on the left wrist and the laptop logging over Wi-Fi. Touch-core tests use at least three wearers and two “other people”; added-sensor tests at least two wearers. All tests involving touch, struggle or startle are done gently, by a helper, with the wearer's consent.</p>
+  <div class="tbl"><table>
+    <caption>Table 13 of the proposal: Gate 1 tests (first targets)</caption>
+    <tr><th class="n">Test</th><th>What it measures</th><th>Pass or decision</th></tr>
+    <tr><td class="n">E0</td><td>Daily rig check</td><td>Resonance as before; static noise &lt; 0.5 mV RMS; battery &gt; 7.0 V</td></tr>
+    <tr><td class="n">E1</td><td>Noise floor, 10 min still</td><td>Sweep noise ≤ 0.10 % of full scale; no holds</td></tr>
+    <tr><td class="n">E2</td><td>Return path on tile, barefoot, on a chair</td><td>Feeds the model</td></tr>
+    <tr><td class="n">E3</td><td>Grabs by another person at 8 places</td><td>Firm wrist grab detected in ≥ 9 of 10; change ≥ 3 × noise</td></tr>
+    <tr><td class="n">E4</td><td>Nuisances: own hand, table, pole, phone, bag, handshake, hug</td><td>Own hand, table, phone never fused</td></tr>
+    <tr><td class="n">E5</td><td>Phantom: coupling k and shield residual</td><td>Compared with model k ≈ 11 %, residual 20–50 %</td></tr>
+    <tr><td class="n">E6</td><td>Blind time of the static channel</td><td>Valid time ≥ 75 %</td></tr>
+    <tr><td class="n">E7</td><td>Strap-gap drift while walking, typing</td><td>No fused holds</td></tr>
+    <tr><td class="n">E8</td><td>Earthed vs battery</td><td>Ratio measured (model about 20 ×)</td></tr>
+    <tr><td class="n">E9</td><td>Footwear and seats</td><td>Feeds body capacitance</td></tr>
+    <tr><td class="n">E10</td><td>Sweep cut to 806 kHz and 200 kHz</td><td>Which watch chip is enough</td></tr>
+    <tr><td class="n">E11</td><td>Second ground node (clasp, collarbone, ankle)</td><td>Node joins the design or becomes a clue</td></tr>
+    <tr><td class="n">E12</td><td>Voltage gap between two people</td><td>Share of touches with gap under about 1.6 V</td></tr>
+    <tr><td class="n">E13</td><td>Metal check: metal vs hands</td><td>Metal ≥ 9 of 10; bare hands never</td></tr>
+    <tr><td class="n">E14</td><td>50 Hz hum shift indoors and outdoors</td><td>Kept if far touches shift in ≥ 7 of 10</td></tr>
+    <tr><td class="n">E15</td><td>Radar range, person vs object, crowd, window loss</td><td>Kept if a still person at 30 cm gives the clue in ≥ 7 of 10</td></tr>
+    <tr><td class="n">E16</td><td>Rip-off alert</td><td>Every rip-off alerts within 1 s; none after PIN switch-off</td></tr>
+    <tr><td class="n">E17</td><td>Struggle, running, everyday motion</td><td>Struggle in ≥ 8 of 10; under 1 per hour in daily tasks</td></tr>
+    <tr><td class="n">E18</td><td>Skin response: startle, crowd brush, exercise</td><td>Clear rise in most startles; static channel not loaded</td></tr>
+    <tr><td class="n">E19</td><td>Transmit check: own hand vs stranger</td><td>Own-hand jump ≥ 2 %; stranger stays under</td></tr>
+    <tr><td class="n">E20</td><td>Heart rate at rest, after exercise, startle</td><td>Within 5 bpm at rest; quiet during exercise</td></tr>
+    <tr><td class="n">E21</td><td>Scream and code word</td><td>Scream ≥ 8 of 10; sweep noise unchanged</td></tr>
+    <tr><td class="n">E22</td><td>All together, scripted attacks and daily life</td><td>Prompt within 2 s in most attacks; PIN rules exact</td></tr>
+  </table></div>
+  <h3>Gate 1 is complete when</h3>
+  <ul class="plain">
+    <li>E0–E12 are recorded with the required wearers; the noise floor is at or below 0.10 % of full scale; firm wrist grabs are detected in at least 90 % of tries; her own hand, a table and a phone are never fused.</li>
+    <li>The coupling k, the shield residual and the earthed-versus-battery ratio are measured, and the relay's effect is confirmed.</li>
+    <li>The measured values are entered in the simulation model, and the model reproduces E1, E3 and E5 within the measured spread.</li>
+    <li>E13–E21 are recorded at their steps; E1 noise stays within 10 % of the touch core's value with every added sensor running.</li>
+    <li>E22 is recorded (time to prompt, PIN handling, unwanted prompts per hour), and each clue is kept, re-tuned or dropped by its test's decision.</li>
+  </ul>
+  <p>A failed test is not a dead end: it is the measurement the model was missing. The number is recorded, the setting or design is changed, and the test is repeated.</p>
+</section>
+
+<section id="cost">
+  <h2>Parts and cost</h2>
+  <div class="tbl"><table>
+    <caption>Table 11 of the proposal: estimated cost by group (approximate Indian prices; to be checked again before ordering)</caption>
+    <tr><th>Group</th><th>Needed at step</th><th class="n">Approx. ₹</th></tr>
+    <tr><td>Touch core: controller, modules, precision analogue, passives, box, power, band</td><td>S1–S4</td><td class="n">9,000–10,000</td></tr>
+    <tr><td>Band bus: cable, pull-ups, band hub (+ expansion header on a perfboard build)</td><td>S2–S4</td><td class="n">115 (+30)</td></tr>
+    <tr><td>Motion: BMI270 board and cable</td><td>S4 (fitted), S5 (used)</td><td class="n">560</td></tr>
+    <tr><td>Rip-off: press studs and wire</td><td>S4 (fitted), S12 (used)</td><td class="n">80</td></tr>
+    <tr><td>Skin response: MCP6002, second ADS1115, passives, pads</td><td>S6</td><td class="n">390</td></tr>
+    <tr><td>Heart rate: MAX30102 board</td><td>S8</td><td class="n">165</td></tr>
+    <tr><td>Sound: INMP441 and shielded cable</td><td>S9</td><td class="n">210</td></tr>
+    <tr><td>Metal check: Grove LDC1612 and cable</td><td>S10</td><td class="n">1,660</td></tr>
+    <tr><td>Radar: SparkFun XM125 and cable</td><td>S13</td><td class="n">4,775 + shipping and duty</td></tr>
+    <tr><th>Total, one build</th><th></th><th class="n">about 17,000–18,000</th></tr>
+  </table></div>
+  <p class="muted">The radar is bought last, once the rest works, because it is the costliest part and only a weak clue. An oscilloscope, function generator, 10 MΩ multimeter and fine soldering station are borrowed from the lab.</p>
+</section>
+
+<section id="status">
+  <h2>Current status, 18 December 2026</h2>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Status</th></tr>
+    <tr><td>Measurements on hardware</td><td>None yet. No part of the prototype has been built or measured.</td></tr>
+    <tr><td>Touch-core design</td><td>Designed: schematics, KiCad revision C schematic and placement plan, parts list, build guide</td></tr>
+    <tr><td>Touch-core firmware (sweep, static channel, detectors, Wi-Fi link)</td><td>Written; type-checks; 29 detector checks pass on a PC; not yet run on a built rig</td></tr>
+    <tr><td>Guard Mode decision logic</td><td>Written; 43 checks pass on a PC; not yet called from the main firmware</td></tr>
+    <tr><td>Plug-in module framework</td><td>Written and tested on a PC; module list empty</td></tr>
+    <tr><td>Added-sensor drivers</td><td>Planned; each is written at its build step</td></tr>
+    <tr><td>Laptop tools (logger, analysis, fake rig, hum analysis)</td><td>Written</td></tr>
+    <tr><td>Band</td><td>Parametric 3D model of pod, lid and straps; forearm holder and heart-rate clip not yet drawn</td></tr>
+    <tr><td>Simulation study and digital twin</td><td>Complete (version 0.3); this website and the public repository [33], [34]</td></tr>
+  </table></div>
+</section>
+
+<section id="safety">
+  <h2>Safety, privacy and ethics</h2>
+  <ul class="plain">
+    <li><b>Body current.</b> The sweep drives at most 2.4 V peak-to-peak through a 10 kΩ resistor; near resonance the worst case is about 27 µA, below the 100 µA patient-leakage limit of IEC 60601-1 for normal conditions [38]. There is no DC path to the skin.</li>
+    <li><b>Battery only.</b> No mains anywhere in the circuit; the laptop is connected by radio only; a 0.5 A fuse and a battery protection board with over-current and under-voltage cut-off.</li>
+    <li><b>Skin.</b> Electrodes are stainless steel and copper tape. Wear stops if the skin reddens, and the band is not worn on broken skin.</li>
+    <li><b>Sound privacy.</b> By default no raw sound leaves the microphone task: the rig sends only loudness and a scream score, and stores nothing. Raw clips are recorded only in labelled test sessions, with the consent of everyone who can be heard.</li>
+    <li><b>Consent in tests.</b> Grabs, struggles, startles and rip-offs are performed gently by a helper with the wearer's agreement; the tests measure timing and patterns, not force.</li>
+    <li><b>PINs</b> are set from the laptop at the start of a session and are never stored in packets or logs.</li>
+  </ul>
+  <p>The main risk is stated first: the central touch-sensing idea is unproven on real bodies. Gate 1 exists to replace the simulation's estimates with measurements, and the bench numbers calibrate the model; they are not quoted as watch figures.</p>
+</section>
+
+<section id="before-hardware">
+  <h2>Before hardware: simulation study and digital twin</h2>
+  <p>The simulation study (version 0.3, 72 published sources logged) and these two browser pages were used to explore the idea before any hardware existed. They model the touch core, the static channel, motion and skin response, and the PIN rules; they do not model the heart-rate, sound, radar, metal-check or hum clues added in the final plan. Their detection rates come from a model, not from measurements, so the proposal does not quote them. The model was cross-checked against SPICE (ngspice) [35], [36] and against the MIT FastCap field solver [37], which confirms its arithmetic but not the physics on real bodies.</p>
   <div class="cards">
     <a class="card" href="demo/sparshaguard_demo.html">
-      <h2>Digital twin</h2>
-      <p>The watch's own firmware running on a simulated sensor, in real time.</p>
-      <ul>
-        <li>Guided story: press Play all and watch it run itself, 2 minutes</li>
-        <li>Try it yourself: grab her, brush past, rip the watch off</li>
-        <li>Enter the PIN on the watch (1234, duress 9999)</li>
-      </ul>
-      <span class="go">Open the demo</span>
+      <h3>Digital twin</h3>
+      <p>The Guard Mode rules running on a simulated sensor, in real time: grab her, brush past, rip the watch off, and enter the PIN (1234, duress 9999).</p>
+      <span class="go">Open the digital twin</span>
     </a>
     <a class="card" href="explorer/sparshaguard_explorer.html">
-      <h2>Physics explorer</h2>
-      <p>Pick what happens to her and see whether the watch would notice, and why.</p>
-      <ul>
-        <li>The sensor's frequency sweep for each touch</li>
-        <li>The static-charge channel for touches anywhere on her body</li>
-        <li>Where on her body a grab is caught</li>
-      </ul>
+      <h3>Touch explorer</h3>
+      <p>Pick what happens to her and see whether the simulated watch would notice, and why: the sweep, the static-charge channel and where a grab is caught.</p>
       <span class="go">Open the explorer</span>
     </a>
   </div>
+  <p class="muted">Source register: every value in the simulation model is traced to a published source in <a href="https://github.com/Bhajanth13/SparshaGuard/blob/main/docs/sources/parameter_sources.md">docs/sources/parameter_sources.md</a>. Some values were read from an abstract or a second-hand summary rather than the full paper, and the register marks each one; this is a further reason Gate 1 measures them.</p>
+</section>
 
-  <div class="facts">
-    <div class="fact"><b>90 %</b><span>of grabs caught over 7 body places (wrist-only sweep: 13 %), including grabs where she freezes</span></div>
-    <div class="fact"><b>2</b><span>unwanted PIN prompts in 9 simulated hours (sweep only: 46)</span></div>
-    <div class="fact"><b>100 %</b><span>of strap removals caught</span></div>
-  </div>
+<section id="references">
+  <h2>References</h2>
+  <p class="muted">The references cited on this page, numbered as in the proposal. The proposal lists all 38.</p>
+  <ul class="refs">
+    <li>[1] Press Trust of India, “India records close to 4.5 lakh crimes against women in 2023: NCRB report,” <i>The Week</i>, Sep. 30, 2025. <a href="https://www.theweek.in/wire-updates/national/2025/09/30/del31-ncrb-women.html">Link</a></li>
+    <li>[2] A. Möller, H. P. Söndergaard, and L. Helström, “Tonic immobility during sexual assault – a common reaction predicting post-traumatic stress disorder and severe depression,” <i>Acta Obstet. Gynecol. Scand.</i>, vol. 96, no. 8, pp. 932–938, 2017, doi: 10.1111/aogs.13174.</li>
+    <li>[12] M. Sato, I. Poupyrev, and C. Harrison, “Touché: Enhancing touch interaction on humans, screens, liquids, and everyday objects,” in <i>Proc. ACM CHI</i>, 2012, pp. 483–492, doi: 10.1145/2207676.2207743.</li>
+    <li>[13] C. Harrison, M. Sato, and I. Poupyrev, “Capacitive fingerprinting: Exploring user differentiation by sensing electrical properties of the human body,” in <i>Proc. ACM UIST</i>, 2012, pp. 537–544.</li>
+    <li>[14] C. Honigman, J. Hochenbaum, and A. Kapur, “Techniques in swept frequency capacitive sensing: An open source approach,” in <i>Proc. NIME</i>, 2014, pp. 74–77, doi: 10.5281/zenodo.1178802.</li>
+    <li>[15] K. Kurita, “Detection method for contact electrification based on electrostatic induction,” in <i>Proc. Electrostatics Joint Conf.</i>, Purdue Univ., Jun. 2016, paper G12. <a href="https://electrostatics.org/wp-content/uploads/2023/08/G12.pdf">Link</a></li>
+    <li>[16] S. Bian, V. F. Rey, J. Younas, and P. Lukowicz, “Wrist-worn capacitive sensor for activity and physical collaboration recognition,” in <i>Proc. IEEE PerCom Workshops</i>, Kyoto, 2019. <a href="https://h-suwa.github.io/percomworkshops2019/papers/p261-bian.pdf">Link</a></li>
+    <li>[17] S. Bian, V. F. Rey, S. Yuan, and P. Lukowicz, “Collaborative human activity recognition with passive inter-body electrostatic field,” arXiv:2501.06940, 2025. <a href="https://arxiv.org/abs/2501.06940">Link</a></li>
+    <li>[18] S. Bian, M. Liu, and P. Lukowicz, “Passive body-area electrostatic field (human body capacitance) for ubiquitous computing,” arXiv:2507.13520, 2025. <a href="https://arxiv.org/abs/2507.13520">Link</a></li>
+    <li>[19] Texas Instruments, “LMP7721 3-femtoampere input bias current precision amplifier,” Datasheet SNOSAW6E, Dec. 2014. <a href="https://www.ti.com/lit/ds/symlink/lmp7721.pdf">Link</a></li>
+    <li>[20] H. Elfekey, H. A. Bastawrous, and S. Okamoto, “A touch sensing technique using the effects of extremely low frequency fields on the human body,” <i>Sensors</i>, vol. 16, no. 12, Art. no. 2049, 2016, doi: 10.3390/s16122049.</li>
+    <li>[21] P. Schmidt, A. Reiss, R. Duerichen, C. Marberger, and K. Van Laerhoven, “Introducing WESAD, a multimodal dataset for wearable stress and affect detection,” in <i>Proc. ACM ICMI</i>, 2018, pp. 400–408, doi: 10.1145/3242969.3242985.</li>
+    <li>[22] P. Siirtola, “Continuous stress detection using the sensors of commercial smartwatch,” in <i>Adjunct Proc. ACM UbiComp/ISWC</i>, 2019, doi: 10.1145/3341162.3344831.</li>
+    <li>[23] M. E. Dawson, A. M. Schell, and D. L. Filion, “The electrodermal system,” in <i>Handbook of Psychophysiology</i>, 3rd ed., Cambridge Univ. Press, 2007, doi: 10.1017/CBO9780511546396.007.</li>
+    <li>[24] W. Boucsein <i>et al.</i>, “Publication recommendations for electrodermal measurements,” <i>Psychophysiology</i>, vol. 49, no. 8, pp. 1017–1034, 2012, doi: 10.1111/j.1469-8986.2012.01384.x.</li>
+    <li>[25] A. Sharma, S. Ahuja, M. Gautam, and S. Kaul, “Smartphone audio based distress detection,” arXiv:2608.04176, 2026. <a href="https://arxiv.org/abs/2608.04176">Link</a></li>
+    <li>[26] T. G. Zimmerman, J. R. Smith, J. A. Paradiso, D. Allport, and N. Gershenfeld, “Applying electric field sensing to human-computer interfaces,” in <i>Proc. ACM CHI</i>, 1995, pp. 280–287, doi: 10.1145/223904.223940.</li>
+    <li>[27] P. Dietz and D. Leigh, “DiamondTouch: A multi-user touch technology,” in <i>Proc. ACM UIST</i>, 2001, pp. 219–226, doi: 10.1145/502348.502389.</li>
+    <li>[28] M.-Z. Poh, N. C. Swenson, and R. W. Picard, “A wearable sensor for unobtrusive, long-term assessment of electrodermal activity,” <i>IEEE Trans. Biomed. Eng.</i>, vol. 57, no. 5, pp. 1243–1252, 2010, doi: 10.1109/TBME.2009.2038487.</li>
+    <li>[29] M. van Dooren, J. J. G. de Vries, and J. H. Janssen, “Emotional sweating across the body: Comparing 16 different skin conductance measurement locations,” <i>Physiol. Behav.</i>, vol. 106, no. 2, pp. 298–304, 2012, doi: 10.1016/j.physbeh.2012.01.020.</li>
+    <li>[30] H. de Talhouet and J. G. Webster, “The origin of skin-stretch-caused motion artifacts under electrodes,” <i>Physiol. Meas.</i>, vol. 17, no. 2, pp. 81–93, 1996, doi: 10.1088/0967-3334/17/2/003.</li>
+    <li>[31] I. R. Kleckner <i>et al.</i>, “Simple, transparent, and flexible automated quality assessment procedures for ambulatory electrodermal activity data,” <i>IEEE Trans. Biomed. Eng.</i>, vol. 65, no. 7, pp. 1460–1467, 2018, doi: 10.1109/TBME.2017.2758643.</li>
+    <li>[32] F. Tchuente, N. Baddour, and E. D. Lemaire, “Classification of aggressive movements using smartwatches,” <i>Sensors</i>, vol. 20, no. 21, Art. no. 6377, 2020, doi: 10.3390/s20216377.</li>
+    <li>[33] SparshaGuard simulation study v0.3, source register and digital twin, public project repository. <a href="https://github.com/Bhajanth13/SparshaGuard">github.com/Bhajanth13/SparshaGuard</a></li>
+    <li>[34] SparshaGuard project website: digital twin and touch explorer with source register. <a href="https://bhajanth13.github.io/SparshaGuard/">bhajanth13.github.io/SparshaGuard</a></li>
+    <li>[35] H. Vogt, G. Atkinson, and P. Nenzi, <i>Ngspice User's Manual</i>, ngspice project. <a href="https://ngspice.sourceforge.io/docs.html">Link</a></li>
+    <li>[36] J. Valsa, P. Dvořák, and M. Friedl, “Network model of the CPE,” <i>Radioengineering</i>, vol. 20, no. 3, pp. 619–626, Sep. 2011.</li>
+    <li>[37] K. Nabors and J. White, “FastCap: A multipole accelerated 3-D capacitance extraction program,” <i>IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst.</i>, vol. 10, no. 11, pp. 1447–1459, 1991, doi: 10.1109/43.97624.</li>
+    <li>[38] <i>Medical Electrical Equipment – Part 1: General Requirements for Basic Safety and Essential Performance</i>, IEC 60601-1, 3rd ed., 2005.</li>
+  </ul>
+</section>
 
-  <footer>
-    <p>Simulated, not yet measured: values come from published papers and are checked with SPICE and MIT FastCap; a battery-powered prototype (Gate 1) will calibrate them. Both pages work offline once opened.</p>
-  </footer>
-</div>
+<footer>
+  SparshaGuard · Bhajanth V, Sukruth A Chinnur · B.Tech Computer Science and Engineering, RV University, Mysuru.
+  Content from the Gate 1 idea proposal and wiring diagram of 18 December 2026. A proposal: no part of the prototype has been built or measured yet.
+  <a href="https://github.com/Bhajanth13/SparshaGuard">Project repository</a>.
+</footer>
+</main>
 </html>

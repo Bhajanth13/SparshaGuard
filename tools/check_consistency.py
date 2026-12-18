@@ -84,8 +84,7 @@ STALE = [
     (r"Alerts over 4G LTE Cat-1", "a 112 voice call needs 4G VoLTE (flagship spec)"),
 ]
 # History kept on purpose (each says so in its own README or header), and this file.
-SKIP = ("archive/", "media/videos/SparshaGuard_Explained", "media/videos/narration_script.md", "media/videos/demo_2min/",
-        "docs/pitch/anvaya2k26/SparshaGuard_ANVAYA_2k26.pptx", "docs/technical/consistency_pass_", "tools/check_consistency.py", "tools/update_bih_deck.py",
+SKIP = ("preliminary-brainstorming/", "docs/technical/consistency_pass_", "tools/check_consistency.py",
         "tools/build_sources_xlsx.py", "docs/sources/parameter_sources.md", "docs/technical/findings_integrated_v0_3.md",
         "data/", ".git/")
 TEXT = (".md", ".py", ".js", ".html", ".mmd", ".svg", ".txt")

@@ -3,6 +3,13 @@
 **A smartwatch for women's safety that raises the alarm when someone else grabs her.**
 Team: Bhajanth V, Sukruth A Chinnur · RV University.
 
+> **Final plan (18 Dec 2026):** the [Gate 1 idea proposal](docs/final/SparshaGuard_Gate1_Idea_Proposal.docx) and the
+> [complete wiring diagram](docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf). Gate 1 is a battery-powered bench prototype
+> (a table box with an ESP32, wired to a 3D-printed wrist band) that senses ten parameters and is built in fourteen additive
+> steps, each proven by its own test (E0–E22). Nothing has been built or measured yet. The website's front page presents this
+> plan; the simulation study below (v0.3) is the exploration that came before it. Earlier material the final plan does not use
+> (pitch decks, videos, older model versions) is in [`preliminary-brainstorming/`](preliminary-brainstorming/README.md).
+
 Most safety apps need her to find her phone and press SOS. SparshaGuard flips the default: once
 Guard Mode is on, another person's hand held at the watch for 2 seconds starts a 15-second PIN
 countdown. No PIN or a wrong PIN sends her live location to her contacts, calls 112 and records
@@ -29,7 +36,8 @@ below; nothing is scripted to succeed.
 
 ```
 SparshaGuard/
-├── index.html          front page of the website (GitHub Pages serves the repo root)
+├── index.html          front page of the website: the final Gate 1 plan (GitHub Pages serves the repo root)
+├── assets/figures/     the proposal's flowcharts and wiring figures, shown on the front page
 ├── demo/               the digital twin web page + its sensor, firmware and tests
 ├── explorer/           the physics explorer web page + its model
 ├── simulation/         all Python: the model, every study, the 3D (fem/) and SPICE (ltspice/) checks
@@ -37,10 +45,9 @@ SparshaGuard/
 ├── docs/
 │   ├── technical/      design notes and the write-up of each study
 │   ├── sources/        every parameter value and the paper it comes from
-│   └── pitch/          decks and scripts: bih2026/, anvaya2k26/, the 2-minute video script
-├── media/              videos/ and screenshots/
+│   └── final/          the final plan: Gate 1 idea proposal (Word) and wiring diagram (PDF)
 ├── tools/              build the web pages, check the numbers agree, update the deck
-├── archive/            the v0.1 and v0.2 models and results, kept for comparison
+├── preliminary-brainstorming/  decks, videos, screenshots and the v0.1 / v0.2 models, kept for reference
 ├── NOTES.md            how the team works on this repo
 └── requirements.txt    Python versions the results were made with
 ```
@@ -160,7 +167,6 @@ node demo/check_demo.js     # check the demo's sensor + firmware headless (~4 mi
 node demo/test_firmware.js  # Guard Mode state-machine tests (~1 s)
 python tools/build_demo.py        # rebuild the digital-twin demo page (quotes demo/demo_check.json)
 python tools/check_consistency.py   # headline numbers + stale-claim scan (run last)
-python tools/update_bih_deck.py     # write the headline numbers into the BIH deck
 ```
 
 Open `explorer/sparshaguard_explorer.html` in any browser for the interactive explorer, and
@@ -216,21 +222,16 @@ Open `explorer/sparshaguard_explorer.html` in any browser for the interactive ex
 | `technical/project_map.svg` (`.mmd`) | One-page map of the whole project |
 | `sources/parameter_sources.md` | Every value, where it comes from, and what Gate 1 should measure |
 | `sources/*.xlsx` | Every value found in the papers, with full references (built by `tools/`) |
-| `pitch/bih2026/` | BIH 2026 deck and its 3.5-minute script |
-| `pitch/anvaya2k26/` | ANVAYA 2k26 deck (HTML, PDF, PPTX) and its 5-minute script |
-| `pitch/video_script_2min.md` | Narration and shot list for the 2-minute video |
+| `final/` | The final plan: Gate 1 idea proposal (Word) and complete wiring diagram (PDF), 18 Dec 2026 |
 
-**`tools/`, `media/`, `archive/`**
+**`tools/`, `preliminary-brainstorming/`**
 
 | File | What it is |
 |---|---|
 | `tools/build_demo.py`, `tools/build_explorer.py` | Rebuild the two web pages after editing their sources |
 | `tools/check_consistency.py` | Builds `results/data/headline_numbers.json` and fails if any file quotes a stale number |
-| `tools/update_bih_deck.py` | Writes the headline numbers into the BIH 2026 deck |
 | `tools/build_sources_xlsx.py`, `tools/build_paper_values_xlsx.py` | Build the source workbooks in `docs/sources/` |
-| `media/videos/` | The 2-minute demo video and the earlier 13-minute explainer. **Both show older numbers**; see `media/videos/README.md` |
-| `media/screenshots/` | Explorer screenshots |
-| `archive/v0_1/`, `archive/v0_2/` | Earlier models, figures and results, for comparison |
+| `preliminary-brainstorming/` | Material the final plan does not use, kept for reference: pitch decks and scripts, videos and screenshots, the v0.1 and v0.2 models. See its README |
 
 ### Dataset columns
 
