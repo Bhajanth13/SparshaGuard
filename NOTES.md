@@ -4,7 +4,7 @@ SparshaGuard is a touch-sensing women's safety smartwatch (team: Bhajanth V, Suk
 Once Guard Mode is on, another person's sustained touch (~2 s) starts a 15 s PIN countdown; no PIN or a wrong PIN
 sends SMS + GPS, calls 112 and records audio; a duress PIN fakes a cancel and alerts silently; strap removal alerts at once.
 This repo holds the simulation study (no hardware yet) and the project website. The final plan (18 Dec 2026) is the Gate 1 bench prototype:
-`docs/final/` (idea proposal and wiring diagram); the build itself lives in the Gate 1 repository. The front page (`index.html`) presents
+the idea proposal (kept private, in the Gate 1 repository) and `docs/final/` (wiring diagram); the front page summarises the proposal. The front page (`index.html`) presents
 that plan; anything the final plan does not use goes in `preliminary-brainstorming/`.
 
 ## Layout

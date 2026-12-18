@@ -3,7 +3,7 @@
 **A smartwatch for women's safety that raises the alarm when someone else grabs her.**
 Team: Bhajanth V, Sukruth A Chinnur · RV University.
 
-> **Final plan (18 Dec 2026):** the [Gate 1 idea proposal](docs/final/SparshaGuard_Gate1_Idea_Proposal.docx) and the
+> **Final plan (18 Dec 2026):** the Gate 1 idea proposal (not public; the website's front page summarises it) and the
 > [complete wiring diagram](docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf). Gate 1 is a battery-powered bench prototype
 > (a table box with an ESP32, wired to a 3D-printed wrist band) that senses ten parameters and is built in fourteen additive
 > steps, each proven by its own test (E0–E22). Nothing has been built or measured yet. The website's front page presents this
@@ -45,7 +45,7 @@ SparshaGuard/
 ├── docs/
 │   ├── technical/      design notes and the write-up of each study
 │   ├── sources/        every parameter value and the paper it comes from
-│   └── final/          the final plan: Gate 1 idea proposal (Word) and wiring diagram (PDF)
+│   └── final/          the final plan's complete wiring diagram (PDF)
 ├── tools/              build the web pages, check the numbers agree, update the deck
 ├── preliminary-brainstorming/  decks, videos, screenshots and the v0.1 / v0.2 models, kept for reference
 ├── NOTES.md            how the team works on this repo
@@ -222,7 +222,7 @@ Open `explorer/sparshaguard_explorer.html` in any browser for the interactive ex
 | `technical/project_map.svg` (`.mmd`) | One-page map of the whole project |
 | `sources/parameter_sources.md` | Every value, where it comes from, and what Gate 1 should measure |
 | `sources/*.xlsx` | Every value found in the papers, with full references (built by `tools/`) |
-| `final/` | The final plan: Gate 1 idea proposal (Word) and complete wiring diagram (PDF), 18 Dec 2026 |
+| `final/` | The final plan's complete wiring diagram (PDF), 18 Dec 2026. The idea proposal itself is not public; the front page summarises it |
 
 **`tools/`, `preliminary-brainstorming/`**
 

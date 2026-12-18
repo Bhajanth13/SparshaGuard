@@ -86,9 +86,9 @@ footer a { color: inherit; }
   <p class="eyebrow">Bhajanth V · Sukruth A Chinnur · B.Tech CSE · RV University, Mysuru</p>
   <h1>Sparsha<span>Guard</span></h1>
   <p class="lede">A women's-safety watch that raises the alarm on a stranger's touch. In Guard Mode the watch looks for another person's touch, a struggle, signs of fear, a scream and her spoken code word, and asks for her PIN within 15 seconds. A wrong PIN, no PIN or a duress PIN raises the alert.</p>
-  <p class="status">Gate 1 bench prototype · idea proposal, 18 December 2026 · nothing built or measured yet</p>
+  <p class="status">Summary of the Gate 1 bench prototype idea proposal, 18 December 2026 · nothing built or measured yet</p>
   <div class="btns">
-    <a class="btn primary" href="docs/final/SparshaGuard_Gate1_Idea_Proposal.docx">Read the proposal (Word)</a>
+    <a class="btn primary" href="#sensing">What it senses</a>
     <a class="btn" href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf">Complete wiring diagram (PDF)</a>
     <a class="btn" href="#before-hardware">Simulation and digital twin</a>
   </div>
@@ -279,55 +279,33 @@ footer a { color: inherit; }
   <h2>Build plan: fourteen additive steps</h2>
   <p>The prototype is built one sensor at a time. Every step adds parts, plugs them into a place that is already waiting for them, adds one firmware module, and proves itself with a test. No step re-solders, re-routes, re-prints or rewrites what an earlier step built. The touch core comes first; the costly radar comes last.</p>
   <div class="tbl"><table>
-    <caption>Table 12 of the proposal: build steps</caption>
-    <tr><th class="n">Step</th><th>Adds</th><th>Proven by</th><th>Go on when</th></tr>
-    <tr><td class="n">S1</td><td>Power and signal ground</td><td>E0 rails</td><td>Rails within 2 %</td></tr>
-    <tr><td class="n">S2</td><td>ESP32, firmware with empty module list, all box-side connectors and passives for later sensors; dummy-load power check</td><td>Status packets; 10 min with dummy load</td><td>Logger shows frames; 3.3 V rail above 3.2 V; regulators not too hot</td></tr>
-    <tr><td class="n">S3</td><td>Body-charge (static) channel</td><td>E1, E2</td><td>Noise floor and return path recorded</td></tr>
-    <tr><td class="n">S4</td><td>Sweep chain, box, final band with IMU, pads, hub, studs and loop fitted; cable bundle laid</td><td>E3–E10, E12 (E11 optional)</td><td>Touch-core checklist complete</td></tr>
-    <tr><td class="n">S5</td><td>Firmware only: IMU module</td><td>Bus edges on the scope; E17</td><td>IMU answers; struggle and running recorded</td></tr>
-    <tr><td class="n">S6</td><td>Skin-response amplifier into its empty places</td><td>Resistor check; E18 with E1 and E5 again</td><td>Readings within 10 %; static channel not loaded</td></tr>
-    <tr><td class="n">S7</td><td>Larger resistor in the spare jumper position; transmit-check module</td><td>E19 (own session)</td><td>Own-hand jump and ratio recorded; jumper back</td></tr>
-    <tr><td class="n">S8</td><td>MAX30102 in its strap clip</td><td>Bus check; E20</td><td>Within 5 bpm of a reference at rest; E1 unchanged</td></tr>
-    <tr><td class="n">S9</td><td>Forearm holder with the microphone</td><td>E21</td><td>Sweep noise unchanged with the microphone on</td></tr>
-    <tr><td class="n">S10</td><td>Metal-check board and coil on the lid</td><td>E1 again; E13</td><td>Metal-vs-hand threshold set; E1 noise within 10 %</td></tr>
-    <tr><td class="n">S11</td><td>Laptop software only: hum analysis</td><td>E14</td><td>Hum shift recorded</td></tr>
-    <tr><td class="n">S12</td><td>Firmware only: strap-loop input</td><td>E16</td><td>Every rip-off alerts within 1 s; no false loop opening in 30 min</td></tr>
-    <tr><td class="n">S13</td><td>Radar in the forearm holder</td><td>Bus check; E15</td><td>Range and person-vs-object results recorded</td></tr>
-    <tr><td class="n">S14</td><td>Firmware only: Guard Mode module wired to all clues</td><td>E22</td><td>Unwanted prompts per hour and time to prompt measured</td></tr>
+    <caption>The fourteen build steps (Table 12 of the proposal)</caption>
+    <tr><th class="n">Step</th><th>Adds</th></tr>
+    <tr><td class="n">S1</td><td>Power and signal ground</td></tr>
+    <tr><td class="n">S2</td><td>ESP32, firmware with empty module list, all box-side connectors and passives for later sensors; dummy-load power check</td></tr>
+    <tr><td class="n">S3</td><td>Body-charge (static) channel</td></tr>
+    <tr><td class="n">S4</td><td>Sweep chain, box, final band with IMU, pads, hub, studs and loop fitted; cable bundle laid</td></tr>
+    <tr><td class="n">S5</td><td>Firmware only: IMU module</td></tr>
+    <tr><td class="n">S6</td><td>Skin-response amplifier into its empty places</td></tr>
+    <tr><td class="n">S7</td><td>Larger resistor in the spare jumper position; transmit-check module</td></tr>
+    <tr><td class="n">S8</td><td>MAX30102 in its strap clip</td></tr>
+    <tr><td class="n">S9</td><td>Forearm holder with the microphone</td></tr>
+    <tr><td class="n">S10</td><td>Metal-check board and coil on the lid</td></tr>
+    <tr><td class="n">S11</td><td>Laptop software only: hum analysis</td></tr>
+    <tr><td class="n">S12</td><td>Firmware only: strap-loop input</td></tr>
+    <tr><td class="n">S13</td><td>Radar in the forearm holder</td></tr>
+    <tr><td class="n">S14</td><td>Firmware only: Guard Mode module wired to all clues</td></tr>
   </table></div>
 </section>
 
 <section id="tests">
   <h2>Tests and when Gate 1 is complete</h2>
   <p>Every test runs with the rig on battery and USB unplugged, the band snug on the left wrist and the laptop logging over Wi-Fi. Touch-core tests use at least three wearers and two “other people”; added-sensor tests at least two wearers. All tests involving touch, struggle or startle are done gently, by a helper, with the wearer's consent.</p>
-  <div class="tbl"><table>
-    <caption>Table 13 of the proposal: Gate 1 tests (first targets)</caption>
-    <tr><th class="n">Test</th><th>What it measures</th><th>Pass or decision</th></tr>
-    <tr><td class="n">E0</td><td>Daily rig check</td><td>Resonance as before; static noise &lt; 0.5 mV RMS; battery &gt; 7.0 V</td></tr>
-    <tr><td class="n">E1</td><td>Noise floor, 10 min still</td><td>Sweep noise ≤ 0.10 % of full scale; no holds</td></tr>
-    <tr><td class="n">E2</td><td>Return path on tile, barefoot, on a chair</td><td>Feeds the model</td></tr>
-    <tr><td class="n">E3</td><td>Grabs by another person at 8 places</td><td>Firm wrist grab detected in ≥ 9 of 10; change ≥ 3 × noise</td></tr>
-    <tr><td class="n">E4</td><td>Nuisances: own hand, table, pole, phone, bag, handshake, hug</td><td>Own hand, table, phone never fused</td></tr>
-    <tr><td class="n">E5</td><td>Phantom: coupling k and shield residual</td><td>Compared with model k ≈ 11 %, residual 20–50 %</td></tr>
-    <tr><td class="n">E6</td><td>Blind time of the static channel</td><td>Valid time ≥ 75 %</td></tr>
-    <tr><td class="n">E7</td><td>Strap-gap drift while walking, typing</td><td>No fused holds</td></tr>
-    <tr><td class="n">E8</td><td>Earthed vs battery</td><td>Ratio measured (model about 20 ×)</td></tr>
-    <tr><td class="n">E9</td><td>Footwear and seats</td><td>Feeds body capacitance</td></tr>
-    <tr><td class="n">E10</td><td>Sweep cut to 806 kHz and 200 kHz</td><td>Which watch chip is enough</td></tr>
-    <tr><td class="n">E11</td><td>Second ground node (clasp, collarbone, ankle)</td><td>Node joins the design or becomes a clue</td></tr>
-    <tr><td class="n">E12</td><td>Voltage gap between two people</td><td>Share of touches with gap under about 1.6 V</td></tr>
-    <tr><td class="n">E13</td><td>Metal check: metal vs hands</td><td>Metal ≥ 9 of 10; bare hands never</td></tr>
-    <tr><td class="n">E14</td><td>50 Hz hum shift indoors and outdoors</td><td>Kept if far touches shift in ≥ 7 of 10</td></tr>
-    <tr><td class="n">E15</td><td>Radar range, person vs object, crowd, window loss</td><td>Kept if a still person at 30 cm gives the clue in ≥ 7 of 10</td></tr>
-    <tr><td class="n">E16</td><td>Rip-off alert</td><td>Every rip-off alerts within 1 s; none after PIN switch-off</td></tr>
-    <tr><td class="n">E17</td><td>Struggle, running, everyday motion</td><td>Struggle in ≥ 8 of 10; under 1 per hour in daily tasks</td></tr>
-    <tr><td class="n">E18</td><td>Skin response: startle, crowd brush, exercise</td><td>Clear rise in most startles; static channel not loaded</td></tr>
-    <tr><td class="n">E19</td><td>Transmit check: own hand vs stranger</td><td>Own-hand jump ≥ 2 %; stranger stays under</td></tr>
-    <tr><td class="n">E20</td><td>Heart rate at rest, after exercise, startle</td><td>Within 5 bpm at rest; quiet during exercise</td></tr>
-    <tr><td class="n">E21</td><td>Scream and code word</td><td>Scream ≥ 8 of 10; sweep noise unchanged</td></tr>
-    <tr><td class="n">E22</td><td>All together, scripted attacks and daily life</td><td>Prompt within 2 s in most attacks; PIN rules exact</td></tr>
-  </table></div>
+  <div class="grid2">
+    <div class="box"><h3>Touch core, E0–E12</h3><p>Daily rig check, noise floor, return path, grabs by another person at 8 places, nuisances (own hand, table, pole, phone, bag, handshake, hug), coupling and shield residual, blind time of the static channel, strap-gap drift, earthed vs battery, footwear and seats, a sweep cut to 806 kHz and 200 kHz, a second ground node (optional), and the voltage gap between two people.</p></div>
+    <div class="box"><h3>Added sensors and the whole, E13–E22</h3><p>Metal check, 50 Hz hum, radar, rip-off alert, struggle and running, skin response, the own-hand transmit check, heart rate, scream and code word, and finally all clues together in scripted attacks and daily life (E22).</p></div>
+  </div>
+  <p>First targets include a sweep noise floor at or below 0.10 % of full scale, a firm wrist grab detected in at least 9 of 10 tries, and her own hand, a table and a phone never fused.</p>
   <h3>Gate 1 is complete when</h3>
   <ul class="plain">
     <li>E0–E12 are recorded with the required wearers; the noise floor is at or below 0.10 % of full scale; firm wrist grabs are detected in at least 90 % of tries; her own hand, a table and a phone are never fused.</li>
@@ -407,7 +385,7 @@ footer a { color: inherit; }
 
 <section id="references">
   <h2>References</h2>
-  <p class="muted">The references cited on this page, numbered as in the proposal. The proposal lists all 38.</p>
+  <p class="muted">The references cited on this page, numbered as in the proposal.</p>
   <ul class="refs">
     <li>[1] Press Trust of India, “India records close to 4.5 lakh crimes against women in 2023: NCRB report,” <i>The Week</i>, Sep. 30, 2025. <a href="https://www.theweek.in/wire-updates/national/2025/09/30/del31-ncrb-women.html">Link</a></li>
     <li>[2] A. Möller, H. P. Söndergaard, and L. Helström, “Tonic immobility during sexual assault – a common reaction predicting post-traumatic stress disorder and severe depression,” <i>Acta Obstet. Gynecol. Scand.</i>, vol. 96, no. 8, pp. 932–938, 2017, doi: 10.1111/aogs.13174.</li>
@@ -443,7 +421,7 @@ footer a { color: inherit; }
 
 <footer>
   SparshaGuard · Bhajanth V, Sukruth A Chinnur · B.Tech Computer Science and Engineering, RV University, Mysuru.
-  Content from the Gate 1 idea proposal and wiring diagram of 18 December 2026. A proposal: no part of the prototype has been built or measured yet.
+  This page summarises the Gate 1 idea proposal and wiring diagram of 18 December 2026; figure and table numbers are those of the proposal. A proposal: no part of the prototype has been built or measured yet.
   <a href="https://github.com/Bhajanth13/SparshaGuard">Project repository</a>.
 </footer>
 </main>

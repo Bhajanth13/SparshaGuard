@@ -3,8 +3,8 @@
 Material from before the final plan, kept for reference only. Nothing here is maintained; numbers in it
 may be older than the simulation results, and paths inside it may point to where files used to be.
 
-**The final plan** is the Gate 1 bench prototype: the [idea proposal](../docs/final/SparshaGuard_Gate1_Idea_Proposal.docx)
-and the [wiring diagram](../docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf) of 18 December 2026, presented on the
+**The final plan** is the Gate 1 bench prototype: the idea proposal (kept private)
+and the [wiring diagram](../docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf) of 18 December 2026, summarised on the
 [website's front page](https://bhajanth13.github.io/SparshaGuard/). The simulation study, the digital twin, the explorer
 and the source register stay in the main folders because the proposal cites them.
 
