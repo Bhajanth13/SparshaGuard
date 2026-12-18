@@ -2,7 +2,7 @@
 
 Two additions to the sensing plan. **Neither is measured or simulated yet**: they are not in
 `simulation/`, the digital twin (`demo/`) or rule F2, and no headline number depends on them. Gate 1
-Stage B builds and tests them; the details, wiring and tests are in the Gate 1 repo
+(one bench build since 18 Dec 2026, `gate1_one_build.md`) builds and tests them; the details, wiring and tests are in the Gate 1 repo
 (`SparshaGuard-Gate1`: `docs/05_stage_b_plan.md` items B7 and B8, tests E13 and E14, `host/hum.py`).
 
 ## 1. Metal check: an inductive sensor that tells metal from a hand

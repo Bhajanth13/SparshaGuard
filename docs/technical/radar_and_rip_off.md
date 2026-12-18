@@ -2,7 +2,7 @@
 
 Two additions to the plan. **Neither is measured yet.** The radar is not in `simulation/`, the digital
 twin (`demo/`) or rule F2, and no headline number depends on it. The strap loop is new hardware for the
-rip-off alert; the twin's existing strap-removal check is unchanged. Gate 1 Stage B builds and tests
+rip-off alert; the twin's existing strap-removal check is unchanged. Gate 1 (one bench build since 18 Dec 2026, `gate1_one_build.md`) builds and tests
 both; the details, wiring and tests are in the Gate 1 repo (`SparshaGuard-Gate1`:
 `docs/05_stage_b_plan.md` items B9 and B10, tests E15 and E16).
 

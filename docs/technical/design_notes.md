@@ -33,9 +33,9 @@ bench controller and as the "current front end" baseline in the physics study.
 | Active sweep | AD9833 + LC tank + detector | Touché sweep through the strap electrode |
 | Static channel | Bootstrapped input (LMP7721) + ADS1115 | Body-voltage steps on the same electrode |
 | Motion | BMI270 | Pull, struggle, running |
-| Metal check (planned, not yet measured) | TI LDC1612/LDC1614 inductive sensor + small coil | Cancels a wrist hold against a metal pole or table; never starts a prompt. Gate 1 Stage B, test E13; `metal_check_and_hum.md` |
+| Metal check (planned, not yet measured) | TI LDC1612/LDC1614 inductive sensor + small coil | Cancels a wrist hold against a metal pole or table; never starts a prompt. Gate 1 test E13; `metal_check_and_hum.md` |
 | Body signals | MAX86141 (PPG), MAX30003 (ECG), MAX30208 (temperature), EDA | Heart rate, skin response |
-| Radar (planned, not yet measured) | Acconeer A121 (or Infineon BGT60TR13C) behind a thin non-metal window | Someone within arm's reach, breathing like a person; one clue for fusion, never a trigger, ignored while the wrist moves. Gate 1 Stage B, test E15; `radar_and_rip_off.md` |
+| Radar (planned, not yet measured) | Acconeer A121 (or Infineon BGT60TR13C) behind a thin non-metal window | Someone within arm's reach, breathing like a person; one clue for fusion, never a trigger, ignored while the wrist moves. Gate 1 test E15; `radar_and_rip_off.md` |
 | Strap loop (planned, not yet measured) | Wire through both straps, closing at the clasp | Clasp opened or strap cut: in Guard Mode an alert at once, no PIN window (with the existing off-wrist sweep check). Gate 1 test E16 |
 | 50 Hz hum clue (planned, not yet measured) | Firmware on the static channel, no extra part | A sudden change in the mains hum her body picks up indoors; one clue for fusion, never a trigger. Gate 1 test E14 |
 | Cellular | 4G VoLTE + GNSS module, own nano-SIM | SMS, live location, 112 call |

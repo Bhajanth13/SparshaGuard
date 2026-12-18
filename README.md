@@ -97,7 +97,7 @@ published wrist data for assaults was found):
   PIN, a wrong PIN or the duress PIN sends it with SMS + GPS.
 - *Heart rate*: confirmation only (it rises too slowly to start an alarm); the alert reports it.
 
-**Planned for Gate 1 Stage B (16 Dec 2026), not yet measured or in the digital twin:**
+**Planned for Gate 1 (16 Dec 2026), not yet measured or in the digital twin:**
 - *Metal check*: a small inductive sensor (TI LDC1612) that tells a metal pole or table from a hand.
   It only cancels a wrist hold against metal; it never starts a prompt.
 - *50 Hz hum clue*: a sudden change in the mains hum her body picks up indoors, as one more clue for
@@ -105,7 +105,7 @@ published wrist data for assaults was found):
 
 See `docs/technical/metal_check_and_hum.md`.
 
-**Planned for Gate 1 Stage B (18 Dec 2026), not yet measured:**
+**Planned for Gate 1 (18 Dec 2026), not yet measured:**
 - *60 GHz radar*: a small radar looking out from the watch face that sees someone within arm's reach
   and breathing like a person. One clue for the fused rules, never a trigger; blind on her far side and
   of little use in crowds. Not in the digital twin.
@@ -114,6 +114,11 @@ See `docs/technical/metal_check_and_hum.md`.
   countdown. She switches Guard Mode off with her PIN before taking the watch off normally.
 
 See `docs/technical/radar_and_rip_off.md`.
+
+**Gate 1 is now one bench build (18 Dec 2026), not yet measured:** the touch channels plus every
+added sensor on one table rig, built one at a time, including a heart-rate jump and a scream as clues
+and a spoken code word that starts the PIN prompt, combined by a 2-of-N rule. The twin and the numbers
+above don't use any of it. See `docs/technical/gate1_one_build.md`.
 
 **Honest status:** this is a simulation study. Every value comes from a published paper or from
 geometry, and the remaining estimates are marked. The next stage, **Gate 1**, is a
