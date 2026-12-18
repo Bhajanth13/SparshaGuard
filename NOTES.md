@@ -27,6 +27,9 @@ Folders (since 7 Nov 2026): `simulation/` all Python, writing to `results/` (`da
   as much as to a person (fig20–21, `docs/technical/second_ground.md`, explorer question 6). A clue for fusion, not in rule F2 yet.
 - Planned, not modelled (16 Dec 2026): an inductive metal check (TI LDC1612, cancels wrist holds against metal only) and a 50 Hz
   hum-shift clue from the static channel; Gate 1 Stage B items B7/B8, tests E13/E14. `docs/technical/metal_check_and_hum.md`. Not in rule F2.
+- Planned, not modelled (18 Dec 2026): a 60 GHz radar clue (Acconeer A121; never a trigger, ignored while the wrist moves) and a strap
+  loop for the rip-off alert (in Guard Mode, clasp opened or strap cut alerts at once, no PIN window, alongside the twin's strap-removal
+  check); Gate 1 Stage B items B9/B10, tests E15/E16. `docs/technical/radar_and_rip_off.md`. Radar not in rule F2.
 - `demo/` is the digital-twin demo for the hackathon: `sensor.js` (model + drift + noise), `firmware.js` (`simulation/event_stream.py` pipeline + PIN
   state machine; it is the logic of the flagship's nRF5340 safety core), built by `tools/build_demo.py`; `node demo/check_demo.js` checks it
   headless against the study's rates and `node demo/test_firmware.js` tests the Guard Mode rules.

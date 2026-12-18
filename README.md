@@ -105,6 +105,16 @@ published wrist data for assaults was found):
 
 See `docs/technical/metal_check_and_hum.md`.
 
+**Planned for Gate 1 Stage B (18 Dec 2026), not yet measured:**
+- *60 GHz radar*: a small radar looking out from the watch face that sees someone within arm's reach
+  and breathing like a person. One clue for the fused rules, never a trigger; blind on her far side and
+  of little use in crowds. Not in the digital twin.
+- *Instant rip-off alert*: in Guard Mode, a strap opened or cut (a new wire loop through the strap) or
+  the watch pulled off the wrist (the twin's existing strap-removal check) alerts at once, with no PIN
+  countdown. She switches Guard Mode off with her PIN before taking the watch off normally.
+
+See `docs/technical/radar_and_rip_off.md`.
+
 **Honest status:** this is a simulation study. Every value comes from a published paper or from
 geometry, and the remaining estimates are marked. The next stage, **Gate 1**, is a
 battery-powered prototype whose measurements replace those estimates before any number is
