@@ -20,7 +20,6 @@ or any headline number.**
 | Sound (B12, new) | INMP441 microphone on a forearm holder | a scream as a clue; her code word starts the PIN prompt | E21 |
 | Metal check (B7) | LDC1612 on the pod lid | cancels a wrist hold against metal | E13 |
 | 50 Hz hum (B8) | software | an indoor touch clue | E14 |
-| Radar (B9) | XM125 on a forearm holder | someone within reach, a clue only | E15 |
 | Rip-off alert (B10) | strap loop + the sweep's off-wrist check | alert at once in Guard Mode | E16 |
 | All together | — | time to prompt, PIN handling, unwanted prompts per hour | E22 |
 
@@ -34,7 +33,7 @@ recording only after a prompt. The bench build tests a wider rule, written in
   wrist path vetoed while the metal check sees metal. Her code word also prompts alone.
 - Otherwise **2 of N**: clues from two different groups within 5 s, at least one strong. Groups: contact
   (person step strong, hum shift weak), body (skin-response rise and heart-rate jump, both strong),
-  sound (scream, strong), near (radar, weak).
+  sound (scream, strong).
 - Rip-off in Guard Mode alerts at once; the PIN rules (15 s, wrong or no PIN alerts, duress PIN alerts
   silently) are the twin's.
 

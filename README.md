@@ -5,7 +5,7 @@ Team: Bhajanth V, Sukruth A Chinnur · RV University.
 
 > **Final plan (18 Dec 2026):** the Gate 1 idea proposal (not public; the website's front page summarises it) and the
 > [complete wiring diagram](docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf). Gate 1 is a battery-powered bench prototype
-> (a table box with an ESP32, wired to a 3D-printed wrist band) that senses ten parameters and is built in fourteen additive
+> (a table box with an ESP32, wired to a 3D-printed wrist band) that senses nine parameters and is built in thirteen additive
 > steps, each proven by its own test (E0–E22). Nothing has been built or measured yet. The website's front page presents this
 > plan; the simulation study below (v0.3) is the exploration that came before it. Earlier material the final plan does not use
 > (pitch decks, videos, older model versions) is in [`preliminary-brainstorming/`](preliminary-brainstorming/README.md).
@@ -113,14 +113,11 @@ published wrist data for assaults was found):
 See `docs/technical/metal_check_and_hum.md`.
 
 **Planned for Gate 1 (18 Dec 2026), not yet measured:**
-- *60 GHz radar*: a small radar looking out from the watch face that sees someone within arm's reach
-  and breathing like a person. One clue for the fused rules, never a trigger; blind on her far side and
-  of little use in crowds. Not in the digital twin.
 - *Instant rip-off alert*: in Guard Mode, a strap opened or cut (a new wire loop through the strap) or
   the watch pulled off the wrist (the twin's existing strap-removal check) alerts at once, with no PIN
   countdown. She switches Guard Mode off with her PIN before taking the watch off normally.
 
-See `docs/technical/radar_and_rip_off.md`.
+See `docs/technical/rip_off_alert.md`.
 
 **Gate 1 is now one bench build (18 Dec 2026), not yet measured:** the touch channels plus every
 added sensor on one table rig, built one at a time, including a heart-rate jump and a scream as clues

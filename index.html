@@ -98,7 +98,7 @@ footer a { color: inherit; }
   <ul>
     <li><a href="#problem">Problem</a></li>
     <li><a href="#guard-mode">Guard Mode</a></li>
-    <li><a href="#sensing">Ten parameters</a></li>
+    <li><a href="#sensing">Nine parameters</a></li>
     <li><a href="#logic">Decision logic</a></li>
     <li><a href="#prototype">Bench prototype</a></li>
     <li><a href="#build">Build plan</a></li>
@@ -144,10 +144,10 @@ footer a { color: inherit; }
 </section>
 
 <section id="sensing">
-  <h2>The ten sensing parameters</h2>
+  <h2>The nine sensing parameters</h2>
   <p>Apart from the two touch channels, every sensor is planned and not yet measured; its thresholds are starting values from the simulation or a datasheet until its own test sets them.</p>
   <div class="tbl"><table>
-    <caption>Table 2 of the proposal: the ten sensing parameters of the Gate 1 prototype</caption>
+    <caption>Table 2 of the proposal: the nine sensing parameters of the Gate 1 prototype</caption>
     <tr><th class="n">#</th><th>Parameter</th><th>Sensor / part</th><th>Where</th><th>What it detects</th><th>Role in the decision</th><th class="n">Test</th></tr>
     <tr><td class="n">1</td><td>Skin-impedance sweep</td><td>AD9833, OPA2365, LC tank, reed relay</td><td>E1 steel electrode, pod underside</td><td>A hand held on the wrist or band shifts the resonance curve</td><td>Wrist path, together with a body-charge step</td><td class="n">E1–E10</td></tr>
     <tr><td class="n">2</td><td>Body charge</td><td>LMP7721 follower [19], ADS1115</td><td>Same electrode E1</td><td>A sudden charge step when another person touches her anywhere</td><td>Strong contact clue</td><td class="n">E1–E12</td></tr>
@@ -157,8 +157,7 @@ footer a { color: inherit; }
     <tr><td class="n">6</td><td>Heart rate</td><td>MAX30102 red + IR pulse sensor</td><td>Strap, thumb side</td><td>A sudden rise while she is not exercising [21], [22]</td><td>Strong body clue; ignored during exercise</td><td class="n">E20</td></tr>
     <tr><td class="n">7</td><td>Skin response (EDA)</td><td>Two steel pads, MCP6002 amplifier, ADS1115</td><td>Pads under the pod; amplifier in the box</td><td>The sweat rise that follows fear or a startle [23], [24]</td><td>Strong body clue; with a body-charge step, prompts alone</td><td class="n">E18</td></tr>
     <tr><td class="n">8</td><td>Sound</td><td>INMP441 I2S microphone</td><td>Forearm holder</td><td>A scream [25]; a code word she chooses</td><td>Scream: strong clue. Code word: prompts alone</td><td class="n">E21</td></tr>
-    <tr><td class="n">9</td><td>Radar presence</td><td>SparkFun XM125 (Acconeer A121, 60 GHz)</td><td>Forearm holder, facing out like the watch face</td><td>Someone within about 10–30 cm, and whether it breathes like a person</td><td>Weak “near” clue; never alone</td><td class="n">E15</td></tr>
-    <tr><td class="n">10</td><td>Strap and wrist contact</td><td>Wire loop through both straps via press studs; sweep off-wrist check</td><td>Both straps; electrode E1</td><td>The strap opened or cut, or the electrode losing her skin</td><td>Rip-off: alert at once in Guard Mode</td><td class="n">E16</td></tr>
+    <tr><td class="n">9</td><td>Strap and wrist contact</td><td>Wire loop through both straps via press studs; sweep off-wrist check</td><td>Both straps; electrode E1</td><td>The strap opened or cut, or the electrode losing her skin</td><td>Rip-off: alert at once in Guard Mode</td><td class="n">E16</td></tr>
   </table></div>
   <p>A further check uses no new sensor: the transmit check holds the sweep at 100 kHz for a few milliseconds each frame and watches the current through the series resistor. The current jumps when her own hand covers the watch, which separates her own hand from a stranger's (test E19) [26], [27]. Its role is an own-hand veto.</p>
 </section>
@@ -180,7 +179,7 @@ footer a { color: inherit; }
     </div>
     <div class="box">
       <h3>Two clues from different groups (2 of N)</h3>
-      <p>Weaker evidence must agree: the prompt starts when clues from two different groups arrive within a 5 s window and at least one of them is strong. Two weak clues, the hum shift and the radar, never prompt together.</p>
+      <p>Weaker evidence must agree: the prompt starts when clues from two different groups arrive within a 5 s window and at least one of them is strong. The hum shift is the only weak clue; it never prompts without a strong clue from another group.</p>
       <div class="tbl"><table>
         <tr><th>Group</th><th>Clue</th><th>Strength</th></tr>
         <tr><td>Contact</td><td>Body-charge step</td><td>Strong</td></tr>
@@ -188,7 +187,6 @@ footer a { color: inherit; }
         <tr><td>Body</td><td>Skin-response rise</td><td>Strong</td></tr>
         <tr><td>Body</td><td>Heart-rate jump (ignored during and 10 s after steady exercise)</td><td>Strong</td></tr>
         <tr><td>Sound</td><td>Scream</td><td>Strong</td></tr>
-        <tr><td>Near</td><td>Radar: someone within reach</td><td>Weak</td></tr>
       </table></div>
     </div>
   </div>
@@ -230,7 +228,7 @@ footer a { color: inherit; }
     <tr><td>Pod lid</td><td>Grove LDC1612 metal-check board with its coil</td></tr>
     <tr><td>Strap, thumb side, 25–30 mm from the pod</td><td>MAX30102 heart-rate board in a small printed clip, window against the skin</td></tr>
     <tr><td>Both straps</td><td>E2 copper electrode on the outside; the strap-loop wire inside, closing through two press studs</td></tr>
-    <tr><td>Forearm holder, 3–6 cm above the pod</td><td>XM125 radar facing out like the watch face; INMP441 microphone beside it</td></tr>
+    <tr><td>Forearm holder, 3–6 cm above the pod</td><td>INMP441 microphone, facing out like the watch face</td></tr>
     <tr><td>Table box</td><td>ESP32, batteries and regulators, sweep chain, reed relay, LMP7721 amplifier, two ADS1115 converters, level shifter, skin-response amplifier, band-bus pull-ups, strap-loop filter, buzzer</td></tr>
   </table></div>
   <figure><img src="assets/figures/fig04_where_parts_sit.png" alt="Where the parts sit: the table box, the cables, the pod, the band and the forearm holder" loading="lazy"><figcaption>Figure 4. Where the parts sit. The table box holds the controller and the circuit groups; five cables run from its jacks J1 + J3, J4, J5, J6 and J7 to the pod, the band, the band hub and the forearm holder.</figcaption></figure>
@@ -241,7 +239,7 @@ footer a { color: inherit; }
       <caption>Buses and devices</caption>
       <tr><th>Bus</th><th>Devices (address)</th></tr>
       <tr><td>Box I2C (GPIO21/22, via level shifter), 400 kHz</td><td>ADS1115 static channel (0x48); ADS1115 skin response (0x49)</td></tr>
-      <tr><td>Band bus Wire1 (GPIO32/33, 3.3 V, 1–1.5 m cable), 100 kHz</td><td>LDC1612 (0x2B); radar (0x52); MAX30102 (0x57); BMI270 (0x68)</td></tr>
+      <tr><td>Band bus Wire1 (GPIO32/33, 3.3 V, 1–1.5 m cable), 100 kHz</td><td>LDC1612 (0x2B); MAX30102 (0x57); BMI270 (0x68)</td></tr>
       <tr><td>I2S0 (GPIO14/13/4), 1.024 MHz bit clock</td><td>INMP441 microphone, 16 kHz samples</td></tr>
       <tr><td>SPI (GPIO18/23/5), 8 MHz</td><td>AD9833 signal generator</td></tr>
       <tr><td>GPIO27 (interrupt)</td><td>Strap loop, 20 ms debounce</td></tr>
@@ -257,7 +255,7 @@ footer a { color: inherit; }
       <tr><td>Static channel valid; band-bus sensors read here</td><td class="n">about 200 ms</td></tr>
     </table></div>
   </div>
-  <p class="muted">The static channel is therefore blind for about 20 % of each frame by this budget; test E6 measures how often a touch lands in that stretch. The estimated band-bus cable capacitance with four boards is about 350 pF, under the 400 pF I2C limit but close to it; 50 kHz is the fallback.</p>
+  <p class="muted">The static channel is therefore blind for about 20 % of each frame by this budget; test E6 measures how often a touch lands in that stretch. The estimated band-bus cable capacitance with three boards is about 300 pF, under the 400 pF I2C limit; 50 kHz is the fallback.</p>
   <h3>Wiring</h3>
   <p>The wiring drawings show the real modules and boards, laid out freely, with each wire running from pin to pin in its own colour; they are not drawn on perfboard or a breadboard. The KiCad project (revision C) holds the matching schematic: 84 parts and 62 nets. It is not a routed printed circuit board.</p>
   <figure><a href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf"><img src="assets/figures/wiring_sheet_preview.jpg" alt="Preview of the complete wiring diagram on one sheet" loading="lazy"></a><figcaption>The complete wiring diagram on one sheet (open the <a href="docs/final/SparshaGuard_Gate1_Wiring_Diagram.pdf">PDF</a> to zoom in).</figcaption></figure>
@@ -269,17 +267,17 @@ footer a { color: inherit; }
     <figure><img src="assets/figures/fig08_detector_vg.png" alt="Detector and VG wiring" loading="lazy"><figcaption>Figure 8. Detector and VG. The BAT85 diode D1 turns the buffered tank voltage S_BUF into a level that U5B amplifies for GPIO34. U5A with R20, R21, R22 and C20 makes VG, the 2.5 V signal ground.</figcaption></figure>
     <figure><img src="assets/figures/fig09_static_channel.png" alt="Static channel wiring" loading="lazy"><figcaption>Figure 9. Static (body-charge) channel. E1 reaches the LMP7721 amplifier U4 through J1, R10 and the BAV199 clamp D2. JP1 picks the 10 pF (C12) or 47 pF (C13) feedback capacitor. R11 and C10 pass G_OUT to the converter; R12 and C11 drive the coax braid as the guard.</figcaption></figure>
     <figure><img src="assets/figures/fig10_converter_shifter.png" alt="Converter and level shifter wiring" loading="lazy"><figcaption>Figure 10. Converter and level shifter. The BSS138 shifter U9 joins the ESP32 (3.3 V, GPIO21 SDA, GPIO22 SCL, GPIO19 data ready) to the ADS1115 converter U6 (5 V, address 0x48), which reads AIN0 against VG through R13 and C14.</figcaption></figure>
-    <figure><img src="assets/figures/fig11_band_bus.png" alt="Band bus wiring" loading="lazy"><figcaption>Figure 11. Band bus. Four sensor boards (BMI270, MAX30102, LDC1612, XM125) plug into the band hub; a 4-core cable of 1 to 1.5 m runs to J4 in the box, with pull-ups R30 and R31 (2.2 kΩ) to 3V3 on GPIO32 and GPIO33.</figcaption></figure>
+    <figure><img src="assets/figures/fig11_band_bus.png" alt="Band bus wiring" loading="lazy"><figcaption>Figure 11. Band bus. Three sensor boards (BMI270, MAX30102, LDC1612) plug into the band hub, whose fourth port is spare; a 4-core cable of 1 to 1.5 m runs to J4 in the box, with pull-ups R30 and R31 (2.2 kΩ) to 3V3 on GPIO32 and GPIO33.</figcaption></figure>
     <figure><img src="assets/figures/fig12_mic_strap_loop.png" alt="Microphone and strap loop wiring" loading="lazy"><figcaption>Figure 12. Microphone and strap loop. The INMP441 microphone reaches J5 through a shielded cable; R32 and R33 (100 Ω) sit in its clock lines. The strap loop through the press studs reaches J6 and is read on GPIO27 through R34, R35 and C30.</figcaption></figure>
     <figure><img src="assets/figures/fig13_skin_response.png" alt="Skin response wiring" loading="lazy"><figcaption>Figure 13. Skin response. The pads beside E1 reach J7 by a twisted pair. U10A holds pad A at 3.0 V through R38; U10B turns the pad current into a voltage with R39 and C31; the second ADS1115 U11 (address 0x49) reads it against VG.</figcaption></figure>
   </details>
 </section>
 
 <section id="build">
-  <h2>Build plan: fourteen additive steps</h2>
-  <p>The prototype is built one sensor at a time. Every step adds parts, plugs them into a place that is already waiting for them, adds one firmware module, and proves itself with a test. No step re-solders, re-routes, re-prints or rewrites what an earlier step built. The touch core comes first; the costly radar comes last.</p>
+  <h2>Build plan: thirteen additive steps</h2>
+  <p>The prototype is built one sensor at a time. Every step adds parts, plugs them into a place that is already waiting for them, adds one firmware module, and proves itself with a test. No step re-solders, re-routes, re-prints or rewrites what an earlier step built. The touch core comes first. Step S13 is not used; the other step numbers are kept so that every reference to them stays valid.</p>
   <div class="tbl"><table>
-    <caption>The fourteen build steps (Table 12 of the proposal)</caption>
+    <caption>The thirteen build steps (Table 12 of the proposal)</caption>
     <tr><th class="n">Step</th><th>Adds</th></tr>
     <tr><td class="n">S1</td><td>Power and signal ground</td></tr>
     <tr><td class="n">S2</td><td>ESP32, firmware with empty module list, all box-side connectors and passives for later sensors; dummy-load power check</td></tr>
@@ -293,7 +291,6 @@ footer a { color: inherit; }
     <tr><td class="n">S10</td><td>Metal-check board and coil on the lid</td></tr>
     <tr><td class="n">S11</td><td>Laptop software only: hum analysis</td></tr>
     <tr><td class="n">S12</td><td>Firmware only: strap-loop input</td></tr>
-    <tr><td class="n">S13</td><td>Radar in the forearm holder</td></tr>
     <tr><td class="n">S14</td><td>Firmware only: Guard Mode module wired to all clues</td></tr>
   </table></div>
 </section>
@@ -303,7 +300,7 @@ footer a { color: inherit; }
   <p>Every test runs with the rig on battery and USB unplugged, the band snug on the left wrist and the laptop logging over Wi-Fi. Touch-core tests use at least three wearers and two “other people”; added-sensor tests at least two wearers. All tests involving touch, struggle or startle are done gently, by a helper, with the wearer's consent.</p>
   <div class="grid2">
     <div class="box"><h3>Touch core, E0–E12</h3><p>Daily rig check, noise floor, return path, grabs by another person at 8 places, nuisances (own hand, table, pole, phone, bag, handshake, hug), coupling and shield residual, blind time of the static channel, strap-gap drift, earthed vs battery, footwear and seats, a sweep cut to 806 kHz and 200 kHz, a second ground node (optional), and the voltage gap between two people.</p></div>
-    <div class="box"><h3>Added sensors and the whole, E13–E22</h3><p>Metal check, 50 Hz hum, radar, rip-off alert, struggle and running, skin response, the own-hand transmit check, heart rate, scream and code word, and finally all clues together in scripted attacks and daily life (E22).</p></div>
+    <div class="box"><h3>Added sensors and the whole, E13–E22</h3><p>Metal check, 50 Hz hum, rip-off alert, struggle and running, skin response, the own-hand transmit check, heart rate, scream and code word, and finally all clues together in scripted attacks and daily life (E22).</p></div>
   </div>
   <p>First targets include a sweep noise floor at or below 0.10 % of full scale, a firm wrist grab detected in at least 9 of 10 tries, and her own hand, a table and a phone never fused.</p>
   <h3>Gate 1 is complete when</h3>
@@ -330,10 +327,9 @@ footer a { color: inherit; }
     <tr><td>Heart rate: MAX30102 board</td><td>S8</td><td class="n">165</td></tr>
     <tr><td>Sound: INMP441 and shielded cable</td><td>S9</td><td class="n">210</td></tr>
     <tr><td>Metal check: Grove LDC1612 and cable</td><td>S10</td><td class="n">1,660</td></tr>
-    <tr><td>Radar: SparkFun XM125 and cable</td><td>S13</td><td class="n">4,775 + shipping and duty</td></tr>
-    <tr><th>Total, one build</th><th></th><th class="n">about 17,000–18,000</th></tr>
+    <tr><th>Total, one build</th><th></th><th class="n">about 12,000–13,000</th></tr>
   </table></div>
-  <p class="muted">The radar is bought last, once the rest works, because it is the costliest part and only a weak clue. An oscilloscope, function generator, 10 MΩ multimeter and fine soldering station are borrowed from the lab.</p>
+  <p class="muted">An oscilloscope, function generator, 10 MΩ multimeter and fine soldering station are borrowed from the lab.</p>
 </section>
 
 <section id="status">
@@ -367,7 +363,7 @@ footer a { color: inherit; }
 
 <section id="before-hardware">
   <h2>Before hardware: simulation study and digital twin</h2>
-  <p>The simulation study (version 0.3, 72 published sources logged) and these two browser pages were used to explore the idea before any hardware existed. They model the touch core, the static channel, motion and skin response, and the PIN rules; they do not model the heart-rate, sound, radar, metal-check or hum clues added in the final plan. Their detection rates come from a model, not from measurements, so the proposal does not quote them. The model was cross-checked against SPICE (ngspice) [35], [36] and against the MIT FastCap field solver [37], which confirms its arithmetic but not the physics on real bodies.</p>
+  <p>The simulation study (version 0.3, 72 published sources logged) and these two browser pages were used to explore the idea before any hardware existed. They model the touch core, the static channel, motion and skin response, and the PIN rules; they do not model the heart-rate, sound, metal-check or hum clues added in the final plan. Their detection rates come from a model, not from measurements, so the proposal does not quote them. The model was cross-checked against SPICE (ngspice) [35], [36] and against the MIT FastCap field solver [37], which confirms its arithmetic but not the physics on real bodies.</p>
   <div class="cards">
     <a class="card" href="demo/sparshaguard_demo.html">
       <h3>Digital twin</h3>
